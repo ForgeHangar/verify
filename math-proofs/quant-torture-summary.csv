@@ -1,0 +1,93 @@
+battery,engine,runs,exceptions,health_issues,inv_violations,metric_1_name,metric_1_val,metric_2_name,metric_2_val,metric_3_name,metric_3_val,passed
+B1_Sensitivity,layer,28,0,0,0,max_swing_per_5pct,0.78,span_pm20_pct,1.37,stability_class,Moderate,true
+B1_Sensitivity,accumulation,28,0,0,0,max_swing_per_5pct,0.14,span_pm20_pct,0.88,stability_class,Plateau,true
+B1_Sensitivity,infinity-grid,28,0,0,0,max_swing_per_5pct,0.14,span_pm20_pct,0.25,stability_class,Plateau,true
+B1_Sensitivity,volatility-grid,14,0,0,0,max_swing_per_5pct,0,span_pm20_pct,0,stability_class,Plateau,true
+B1_Sensitivity,reentry,28,0,0,0,max_swing_per_5pct,0.1,span_pm20_pct,3.98,stability_class,Moderate,true
+B1_Sensitivity,swing,42,0,0,0,max_swing_per_5pct,4.36,span_pm20_pct,9.73,stability_class,Sensitive,true
+B1_Sensitivity,trailing-buy,56,0,0,0,max_swing_per_5pct,5.59,span_pm20_pct,7.6,stability_class,Sensitive,true
+B1_Sensitivity,safety-dca,42,0,0,0,max_swing_per_5pct,3.89,span_pm20_pct,6.44,stability_class,Sensitive,true
+B1_Sensitivity,trailing-tp,14,0,0,0,max_swing_per_5pct,0.91,span_pm20_pct,1.57,stability_class,Moderate,true
+B1_Sensitivity,smart-trade,28,0,0,0,max_swing_per_5pct,0.73,span_pm20_pct,6.23,stability_class,Moderate,true
+B1_Sensitivity,mean-reversion,42,0,0,0,max_swing_per_5pct,5.34,span_pm20_pct,5.34,stability_class,Sensitive,true
+B1_Sensitivity,trend-breakout,42,0,0,0,max_swing_per_5pct,0,span_pm20_pct,1.72,stability_class,Plateau,true
+B1_Sensitivity,dca,14,0,0,0,max_swing_per_5pct,0.13,span_pm20_pct,1.3,stability_class,Plateau,true
+B1_Sensitivity,dynamic-dca,28,0,0,0,max_swing_per_5pct,0.13,span_pm20_pct,1.06,stability_class,Plateau,true
+B1_Sensitivity,rebalance,28,0,0,0,max_swing_per_5pct,0.28,span_pm20_pct,0.76,stability_class,Plateau,true
+B1_Sensitivity,twap,28,0,0,0,max_swing_per_5pct,1.31,span_pm20_pct,2.58,stability_class,Moderate,true
+B1_Sensitivity,index-basket,21,0,0,0,max_swing_per_5pct,0.13,span_pm20_pct,0.25,stability_class,Plateau,true
+B2_WalkForward,layer,12,0,0,0,median_oos_ret_pct,1.16,median_vs_hodl_pct,0.19,max_oos_dd_pct,26.6,true
+B2_WalkForward,accumulation,12,0,0,0,median_oos_ret_pct,0,median_vs_hodl_pct,-2.49,max_oos_dd_pct,10.98,true
+B2_WalkForward,infinity-grid,12,0,0,0,median_oos_ret_pct,2.25,median_vs_hodl_pct,-0.15,max_oos_dd_pct,34.34,true
+B2_WalkForward,volatility-grid,12,0,0,0,median_oos_ret_pct,1.17,median_vs_hodl_pct,-0.08,max_oos_dd_pct,26.66,true
+B2_WalkForward,reentry,12,0,0,0,median_oos_ret_pct,4.2,median_vs_hodl_pct,0,max_oos_dd_pct,35.38,true
+B2_WalkForward,swing,12,0,0,0,median_oos_ret_pct,0.43,median_vs_hodl_pct,-0.82,max_oos_dd_pct,17.71,true
+B2_WalkForward,trailing-buy,12,0,0,0,median_oos_ret_pct,0,median_vs_hodl_pct,-0.93,max_oos_dd_pct,11.85,true
+B2_WalkForward,safety-dca,12,0,0,0,median_oos_ret_pct,1.7,median_vs_hodl_pct,-0.7,max_oos_dd_pct,14.35,true
+B2_WalkForward,trailing-tp,12,0,0,0,median_oos_ret_pct,1.68,median_vs_hodl_pct,1.15,max_oos_dd_pct,25.88,true
+B2_WalkForward,smart-trade,12,0,0,0,median_oos_ret_pct,-0.47,median_vs_hodl_pct,-1.49,max_oos_dd_pct,29.2,true
+B2_WalkForward,mean-reversion,12,0,0,0,median_oos_ret_pct,0,median_vs_hodl_pct,-3.86,max_oos_dd_pct,9.69,true
+B2_WalkForward,trend-breakout,12,0,0,0,median_oos_ret_pct,0,median_vs_hodl_pct,-3.02,max_oos_dd_pct,9.05,true
+B2_WalkForward,dca,12,0,0,0,median_oos_ret_pct,1.55,median_vs_hodl_pct,-0.97,max_oos_dd_pct,41.94,true
+B2_WalkForward,dynamic-dca,12,0,0,0,median_oos_ret_pct,1.55,median_vs_hodl_pct,-0.97,max_oos_dd_pct,41.94,true
+B2_WalkForward,rebalance,12,0,0,0,median_oos_ret_pct,2.05,median_vs_hodl_pct,-0.1,max_oos_dd_pct,23.04,true
+B2_WalkForward,twap,12,0,0,0,median_oos_ret_pct,0.97,median_vs_hodl_pct,-0.63,max_oos_dd_pct,36.23,true
+B2_WalkForward,index-basket,4,0,0,0,median_oos_ret_pct,6.11,median_vs_hodl_pct,0.65,max_oos_dd_pct,14.05,true
+B3_Friction,layer,18,0,0,0,t2_kraken_chop_ret_pct,8.96,t6_panic_chop_ret_pct,1.11,fee_death_point,Survives All 6 Tiers,true
+B3_Friction,accumulation,18,0,0,0,t2_kraken_chop_ret_pct,1.65,t6_panic_chop_ret_pct,-2.66,fee_death_point,T5-High (0.8%/1.2%),true
+B3_Friction,infinity-grid,18,0,0,0,t2_kraken_chop_ret_pct,0.57,t6_panic_chop_ret_pct,-2.98,fee_death_point,T4-Coinbase (0.6%/1.2%),true
+B3_Friction,volatility-grid,18,0,0,0,t2_kraken_chop_ret_pct,9.03,t6_panic_chop_ret_pct,0.97,fee_death_point,Survives All 6 Tiers,true
+B3_Friction,reentry,18,0,0,0,t2_kraken_chop_ret_pct,4.39,t6_panic_chop_ret_pct,3.01,fee_death_point,Survives All 6 Tiers,true
+B3_Friction,swing,18,0,0,0,t2_kraken_chop_ret_pct,-38.78,t6_panic_chop_ret_pct,-60.88,fee_death_point,Negative at T1 (0.10%/0.20%),true
+B3_Friction,trailing-buy,18,0,0,0,t2_kraken_chop_ret_pct,-18.4,t6_panic_chop_ret_pct,-35.03,fee_death_point,Negative at T1 (0.10%/0.20%),true
+B3_Friction,safety-dca,18,0,0,0,t2_kraken_chop_ret_pct,16.81,t6_panic_chop_ret_pct,-13.96,fee_death_point,T6-Panic (1%/1.5%),true
+B3_Friction,trailing-tp,18,0,0,0,t2_kraken_chop_ret_pct,14.21,t6_panic_chop_ret_pct,3.75,fee_death_point,Survives All 6 Tiers,true
+B3_Friction,smart-trade,18,0,0,0,t2_kraken_chop_ret_pct,0.64,t6_panic_chop_ret_pct,0.35,fee_death_point,Survives All 6 Tiers,true
+B3_Friction,mean-reversion,18,0,0,0,t2_kraken_chop_ret_pct,0,t6_panic_chop_ret_pct,0,fee_death_point,Survives All 6 Tiers,true
+B3_Friction,trend-breakout,18,0,0,0,t2_kraken_chop_ret_pct,-2.93,t6_panic_chop_ret_pct,-8.18,fee_death_point,Negative at T1 (0.10%/0.20%),true
+B3_Friction,dca,18,0,0,0,t2_kraken_chop_ret_pct,-5.93,t6_panic_chop_ret_pct,-7.08,fee_death_point,Negative at T1 (0.10%/0.20%),true
+B3_Friction,dynamic-dca,18,0,0,0,t2_kraken_chop_ret_pct,-5.93,t6_panic_chop_ret_pct,-7.08,fee_death_point,Negative at T1 (0.10%/0.20%),true
+B3_Friction,rebalance,18,0,0,0,t2_kraken_chop_ret_pct,-0.15,t6_panic_chop_ret_pct,-0.75,fee_death_point,Negative at T1 (0.10%/0.20%),true
+B3_Friction,twap,18,0,0,0,t2_kraken_chop_ret_pct,-2.2,t6_panic_chop_ret_pct,-3.14,fee_death_point,Negative at T1 (0.10%/0.20%),true
+B3_Friction,index-basket,6,0,0,0,t2_kraken_chop_ret_pct,-2.25,t6_panic_chop_ret_pct,-3.5,fee_death_point,Negative at T1 (0.10%/0.20%),true
+B4_MonteCarlo,layer,100,0,0,0,p05_ret_pct,-35.62,p50_ret_pct,-16.39,p95_dd_pct,42,true
+B4_MonteCarlo,accumulation,100,0,0,0,p05_ret_pct,-35.02,p50_ret_pct,-11.27,p95_dd_pct,38.91,true
+B4_MonteCarlo,infinity-grid,100,0,0,0,p05_ret_pct,-25.32,p50_ret_pct,-18.32,p95_dd_pct,37.5,true
+B4_MonteCarlo,volatility-grid,100,0,0,0,p05_ret_pct,-39.29,p50_ret_pct,-16.83,p95_dd_pct,46.08,true
+B4_MonteCarlo,reentry,100,0,0,0,p05_ret_pct,-23,p50_ret_pct,-2.66,p95_dd_pct,29.18,true
+B4_MonteCarlo,swing,100,0,0,0,p05_ret_pct,-52.52,p50_ret_pct,8.77,p95_dd_pct,54.65,true
+B4_MonteCarlo,trailing-buy,100,0,0,0,p05_ret_pct,-57.3,p50_ret_pct,-50.73,p95_dd_pct,58.95,true
+B4_MonteCarlo,safety-dca,100,0,0,0,p05_ret_pct,-15.85,p50_ret_pct,-7.21,p95_dd_pct,24.22,true
+B4_MonteCarlo,trailing-tp,100,0,0,0,p05_ret_pct,-22.02,p50_ret_pct,-6.87,p95_dd_pct,27.52,true
+B4_MonteCarlo,smart-trade,100,0,0,0,p05_ret_pct,-6.66,p50_ret_pct,0.09,p95_dd_pct,7.22,true
+B4_MonteCarlo,mean-reversion,100,0,0,0,p05_ret_pct,-19.52,p50_ret_pct,-4.02,p95_dd_pct,21.14,true
+B4_MonteCarlo,trend-breakout,100,0,0,0,p05_ret_pct,-11.57,p50_ret_pct,-2.84,p95_dd_pct,14.43,true
+B4_MonteCarlo,dca,100,0,0,0,p05_ret_pct,-24.99,p50_ret_pct,-19.13,p95_dd_pct,41.59,true
+B4_MonteCarlo,dynamic-dca,100,0,0,0,p05_ret_pct,-24.99,p50_ret_pct,-19.13,p95_dd_pct,41.59,true
+B4_MonteCarlo,rebalance,100,0,0,0,p05_ret_pct,-21.6,p50_ret_pct,-10.81,p95_dd_pct,30.01,true
+B4_MonteCarlo,twap,100,0,0,0,p05_ret_pct,-43.65,p50_ret_pct,-17.93,p95_dd_pct,53.03,true
+B4_MonteCarlo,index-basket,100,0,0,0,p05_ret_pct,-21.86,p50_ret_pct,-16.86,p95_dd_pct,28.51,true
+B5_PaperTwin,layer,9,0,0,0,avg_std_minus_tick_pct,0,avg_cons_minus_tick_pct,0.01,avg_tick_fills,12,true
+B5_PaperTwin,accumulation,9,0,0,0,avg_std_minus_tick_pct,0,avg_cons_minus_tick_pct,0.01,avg_tick_fills,11,true
+B5_PaperTwin,infinity-grid,9,0,0,0,avg_std_minus_tick_pct,0.01,avg_cons_minus_tick_pct,0.01,avg_tick_fills,79,true
+B5_PaperTwin,volatility-grid,9,0,0,0,avg_std_minus_tick_pct,0,avg_cons_minus_tick_pct,0.01,avg_tick_fills,12,true
+B5_PaperTwin,reentry,9,0,0,0,avg_std_minus_tick_pct,0,avg_cons_minus_tick_pct,0.01,avg_tick_fills,2.67,true
+B5_PaperTwin,swing,9,0,0,0,avg_std_minus_tick_pct,3.18,avg_cons_minus_tick_pct,2.98,avg_tick_fills,22,true
+B5_PaperTwin,trailing-buy,9,0,0,0,avg_std_minus_tick_pct,2.35,avg_cons_minus_tick_pct,2.22,avg_tick_fills,14.67,true
+B5_PaperTwin,safety-dca,9,0,0,0,avg_std_minus_tick_pct,0.45,avg_cons_minus_tick_pct,0.45,avg_tick_fills,16,true
+B5_PaperTwin,trailing-tp,9,0,0,0,avg_std_minus_tick_pct,2.12,avg_cons_minus_tick_pct,0.21,avg_tick_fills,3.67,true
+B5_PaperTwin,smart-trade,9,0,0,0,avg_std_minus_tick_pct,0.04,avg_cons_minus_tick_pct,0.06,avg_tick_fills,4,true
+B5_PaperTwin,mean-reversion,9,0,0,0,avg_std_minus_tick_pct,-0.45,avg_cons_minus_tick_pct,-0.48,avg_tick_fills,3.33,true
+B5_PaperTwin,trend-breakout,9,0,0,0,avg_std_minus_tick_pct,-0.57,avg_cons_minus_tick_pct,-0.6,avg_tick_fills,4.67,true
+B5_PaperTwin,dca,9,0,0,0,avg_std_minus_tick_pct,0,avg_cons_minus_tick_pct,0,avg_tick_fills,8,true
+B5_PaperTwin,dynamic-dca,9,0,0,0,avg_std_minus_tick_pct,0,avg_cons_minus_tick_pct,0,avg_tick_fills,8,true
+B5_PaperTwin,rebalance,9,0,0,0,avg_std_minus_tick_pct,0.03,avg_cons_minus_tick_pct,0.03,avg_tick_fills,2.67,true
+B5_PaperTwin,twap,9,0,0,0,avg_std_minus_tick_pct,-0.1,avg_cons_minus_tick_pct,-0.1,avg_tick_fills,8,true
+B6_Chaos,C1-BlackoutGap,17,0,0,0,engines_passed,17,min_ret_pct,-20.88,max_dd_pct,21.41,true
+B6_Chaos,C2-FlashWick30,17,0,0,0,engines_passed,17,min_ret_pct,-10.93,max_dd_pct,31.41,true
+B6_Chaos,C3-Squeeze40,17,0,0,0,engines_passed,17,min_ret_pct,-4.23,max_dd_pct,30.41,true
+B6_Chaos,C4-MicroCap000012,17,0,0,0,engines_passed,17,min_ret_pct,-0.06,max_dd_pct,14.42,true
+B6_Chaos,C5-MegaCap250k,17,0,0,0,engines_passed,17,min_ret_pct,-2.12,max_dd_pct,7.03,true
+B6_Chaos,C6-WideSpread35,17,0,0,0,engines_passed,17,min_ret_pct,-6.23,max_dd_pct,13.14,true
+B6_Chaos,C7-ZeroVolFlatline,17,0,0,0,engines_passed,17,min_ret_pct,-0.42,max_dd_pct,0.42,true
+B6_Chaos,C8-Sawtooth8Pct,17,0,0,0,engines_passed,17,min_ret_pct,-50.91,max_dd_pct,50.91,true

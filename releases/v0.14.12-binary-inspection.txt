@@ -1,0 +1,62 @@
+# Forge Hangar — Independently Checkable Binary Inspection Pack (v0.14.12 Paper Beta)
+# Generated: 2026-12-27 | Release Tag: v0.14.12
+# Installer: ForgeHangar-PaperBeta-Setup-0.14.12.exe (131,148,372 bytes)
+# SHA-256:   3B382B1775CFB9A7AC54365E9D2CE27873DA2795AAF61CB4DD5E6B7F552B446F
+#
+# HOW TO REPRODUCE WITHOUT RUNNING THE EXECUTABLE:
+#   1. Verify SHA-256 against BOTH Cloudflare R2 (releases.forgehangar.com/paper-beta/)
+#      and the attached GitHub Release v0.14.12 asset.
+#   2. Extract the NSIS installer read-only using 7-Zip (`7z x ForgeHangar-PaperBeta-Setup-0.14.12.exe`)
+#      and extract `$PLUGINSDIR/app-64.7z` read-only.
+#   3. Inspect `resources/app-update.yml`, verify `@electron/fuses read --app ForgeHangar.exe`,
+#      and scan `resources/` for any `.ps1`, `.bat`, `.cmd`, `.vbs`, `.msi`, or `.map` files.
+#   4. VirusTotal Caveat: AV scans inspect the unsigned NSIS wrapper package, NOT full runtime
+#      Electron network traffic. Always test inside Windows Sandbox or a disposable VM and
+#      verify outbound connections externally with Wireshark, GlassWire, or Process Monitor.
+
+================================================================================
+1. VERBATIM resources/app-update.yml (Extracted From Paper Beta v0.14.12)
+================================================================================
+provider: generic
+url: https://releases.forgehangar.com/paper-beta/
+updaterCacheDirName: forgehangar-updater
+
+(Verified: strictly /paper-beta/ feed, 0 /alpha/ references, 0 legacy updater names)
+
+================================================================================
+2. VERBATIM @electron/fuses read (ForgeHangar.exe — 5/5 Hardened)
+================================================================================
+RunAsNode:                              Disabled
+EnableNodeOptionsEnvironmentVariable:   Disabled
+EnableNodeCliInspectArguments:          Disabled
+OnlyLoadAppFromAsar:                    Enabled
+EnableEmbeddedAsarIntegrityValidation:  Enabled
+
+================================================================================
+3. PE METADATA & PACKAGED resources/ HYGIENE (Zero Scripts, Zero Source Maps)
+================================================================================
+CompanyName:              Forge Hangar
+ProductName:              Forge Hangar
+FileVersion:              0.14.12
+.ps1 files (PowerShell):  0
+.bat files:               0
+.cmd files:               0
+.vbs files:               0
+.msi files:               0
+.map files (source maps): 0 (29 stripped at build time)
+
+================================================================================
+4. ISOLATED REAL-BINARY RUNTIME SMOKE CHECK (Publisher-Run — Reproduce in Sandbox)
+================================================================================
+Debug Flag Refusal:
+  ForgeHangar.exe --inspect                    -> exit code 1 (refused)
+  ForgeHangar.exe --remote-debugging-port=9222 -> exit code 1 (refused)
+
+Loopback & Paper-Beta Lock (Isolated Temp --user-data-dir):
+  GET  http://127.0.0.1:<port>/                -> HTTP 200
+  POST http://127.0.0.1:<port>/api/live        -> HTTP 403 (fail-closed)
+  Telemetry bytes uploaded (OFF by default):      0 bytes
+
+Clean On-Disk User-Data Files Created (Zero Legacy Filenames):
+  data/: desktop-server.log, forgehangar.db, forgehangar.db-shm, forgehangar.db-wal, recap-state.json
+  root/: forgehangar.env.example

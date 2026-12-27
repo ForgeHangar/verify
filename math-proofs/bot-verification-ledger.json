@@ -1,0 +1,3654 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-27T00:05:40.652Z",
+  "simulatorVersion": "0.11.0",
+  "runsRequiredPerBot": 10000,
+  "fixtureSummary": {
+    "source": "Kraken public OHLC (1D & 1H) + deterministic stress fixtures",
+    "windowCount": 27,
+    "pairs": [
+      "BTC/USD",
+      "ETH/USD",
+      "GEN/USD",
+      "SOL/USD"
+    ]
+  },
+  "bots": [
+    {
+      "id": "layer",
+      "name": "Grid Layer",
+      "shortName": "Grid Layer",
+      "category": "grids",
+      "comingSoon": false,
+      "hqEnabled": true,
+      "artPath": "/bot-packs/forge-mecha/layer.png",
+      "description": "Places staggered buy and sell rungs across a price range and closes each filled buy in USD.",
+      "formulaPreview": "Arithmetic: P_k = P_low + k * (P_high - P_low) / N | Geometric: P_k = P_low * r^k",
+      "status": "verified",
+      "stage": "release",
+      "runsCompleted": 10000,
+      "runsRequired": 10000,
+      "mathDiscrepancies": 0,
+      "engineVersionHash": "5e95acf7a31ee304",
+      "lastRunAt": "2026-12-27T00:05:40.652Z",
+      "targetRelease": "v0.11.0",
+      "bucketCounts": {
+        "core-historical": 2400,
+        "reverse-replay": 1200,
+        "monte-carlo": 5000,
+        "adversarial": 1400
+      },
+      "invariants": [
+        {
+          "id": "INV-01",
+          "name": "Equity & P&L Conservation",
+          "description": "Ending equity matches mark-to-market balances (quote + base * markPrice) and net-of-fee starting equity + realized + unrealized P&L without double-counting fees.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-02",
+          "name": "Non-Negative & Finite Balances",
+          "description": "Quote cash, base inventory, equity, average cost, and drawdown remain strictly finite (no NaN/Infinity) and non-negative across every tick.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-03",
+          "name": "Maker/Taker Fee Ledger Parity",
+          "description": "Fees and slippage are non-negative, strictly tracked whenever fills occur under non-zero exchange fee rates, and zero when no fills occur.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-04",
+          "name": "Tick/Lot & Precision Integrity",
+          "description": "Order sizes stay positive and finite across micro-cap ($0.03) altcoins through $100k+ BTC without zero-quantity or NaN fills.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-05",
+          "name": "Budget & Max-Loss Cap Guard",
+          "description": "No synthetic cash creation without sells; configured budget, reserve caps, and max-loss halts are respected cleanly.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-06",
+          "name": "Zero Unrelated Portfolio Bleed",
+          "description": "Total base units sold never exceed the bot's explicit starting crypto plus coins acquired by that bot alone.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-07",
+          "name": "Strict Closed-Candle / Zero Lookahead",
+          "description": "Perturbing future candles after bar t produces bit-identical state up to bar t on indicator and signal strategies.",
+          "status": "pass",
+          "checksExecuted": 421,
+          "tradedChecksExecuted": 421,
+          "failures": 0
+        },
+        {
+          "id": "INV-08",
+          "name": "Restart / Serialization Idempotency",
+          "description": "Mid-run JSON state serialization and reload produces bit-identical ending equity, balances, and fill counts.",
+          "status": "pass",
+          "checksExecuted": 508,
+          "tradedChecksExecuted": 508,
+          "failures": 0
+        }
+      ],
+      "regimeSuitability": {
+        "summaryTag": "Sideways & Range Oscillation",
+        "bestFor": [
+          "Range-bound spot pairs oscillating repeatedly between clear support and resistance.",
+          "Users who want completed buy→sell grid cycles settled back into quote USD.",
+          "Liquid pairs where post-only maker fees sit comfortably below rung spacing."
+        ],
+        "avoidWhen": [
+          "Sustained one-way bear downtrends below the lower bound without a max-loss stop.",
+          "Runaway vertical bull breakouts where selling early caps upside vs. HODL.",
+          "Thin books where rung spacing is smaller than 3× round-trip fees."
+        ],
+        "regimeFit": {
+          "bullTrend": "workable",
+          "bearDowntrend": "avoid",
+          "sidewaysChop": "ideal",
+          "highVolWhipsaw": "ideal",
+          "flashCrash": "avoid"
+        },
+        "recommendedParamsNote": "Editable starting guideline: keep rung spacing >= 3× maker fee and enable stop-loss or max-loss protection."
+      },
+      "benchmarks": [
+        {
+          "regime": "bullTrend",
+          "label": "Bull Trend",
+          "runs": 1923,
+          "activeRunPct": 100,
+          "medianReturnPct": 14.93,
+          "medianVsHodlPct": -9.43,
+          "medianMaxDrawdownPct": 6.94,
+          "medianTotalTrades": 11,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "bearDowntrend",
+          "label": "Bear Downtrend",
+          "runs": 1460,
+          "activeRunPct": 100,
+          "medianReturnPct": -5.4,
+          "medianVsHodlPct": 12.07,
+          "medianMaxDrawdownPct": 10.6,
+          "medianTotalTrades": 13,
+          "haltRatePct": 0.3,
+          "riskHaltRatePct": 0.3
+        },
+        {
+          "regime": "sidewaysChop",
+          "label": "Sideways Chop",
+          "runs": 1372,
+          "activeRunPct": 100,
+          "medianReturnPct": 2.87,
+          "medianVsHodlPct": 0.41,
+          "medianMaxDrawdownPct": 4.13,
+          "medianTotalTrades": 17,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "highVolWhipsaw",
+          "label": "High-Vol Whipsaw",
+          "runs": 693,
+          "activeRunPct": 100,
+          "medianReturnPct": 2.96,
+          "medianVsHodlPct": 6.79,
+          "medianMaxDrawdownPct": 8.81,
+          "medianTotalTrades": 22,
+          "haltRatePct": 0.1,
+          "riskHaltRatePct": 0.1
+        },
+        {
+          "regime": "flashCrash",
+          "label": "Flash Crash",
+          "runs": 4552,
+          "activeRunPct": 100,
+          "medianReturnPct": -6.69,
+          "medianVsHodlPct": 20,
+          "medianMaxDrawdownPct": 19.59,
+          "medianTotalTrades": 13,
+          "haltRatePct": 2.4,
+          "riskHaltRatePct": 2.4
+        }
+      ],
+      "complianceNote": "Simulated / Hypothetical Engineering Verification — Forge Hangar is a local-first, non-custodial execution tool, not financial advice. Simulation metrics test software math integrity across historical & stress regimes, do not project future profits, past performance does not guarantee future results, results are not typical, and live spot trading involves substantial risk of loss."
+    },
+    {
+      "id": "accumulation",
+      "name": "Grid Accumulation",
+      "shortName": "Accumulation",
+      "category": "grids",
+      "comingSoon": false,
+      "hqEnabled": true,
+      "artPath": "/bot-packs/forge-mecha/accumulation.png",
+      "description": "Buys dips and sells only enough coins on bounces to recover cost plus fees, keeping leftover coins.",
+      "formulaPreview": "Q_sell = Cost_usd / (P_sell * (1 - f_exit)) | Q_free = Q_bought - Q_sell",
+      "status": "verified",
+      "stage": "release",
+      "runsCompleted": 10000,
+      "runsRequired": 10000,
+      "mathDiscrepancies": 0,
+      "engineVersionHash": "7e8b447ed17aa10e",
+      "lastRunAt": "2026-12-27T00:05:40.652Z",
+      "targetRelease": "v0.11.0",
+      "bucketCounts": {
+        "core-historical": 2400,
+        "reverse-replay": 1200,
+        "monte-carlo": 5000,
+        "adversarial": 1400
+      },
+      "invariants": [
+        {
+          "id": "INV-01",
+          "name": "Equity & P&L Conservation",
+          "description": "Ending equity matches mark-to-market balances (quote + base * markPrice) and net-of-fee starting equity + realized + unrealized P&L without double-counting fees.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 9960,
+          "failures": 0
+        },
+        {
+          "id": "INV-02",
+          "name": "Non-Negative & Finite Balances",
+          "description": "Quote cash, base inventory, equity, average cost, and drawdown remain strictly finite (no NaN/Infinity) and non-negative across every tick.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 9960,
+          "failures": 0
+        },
+        {
+          "id": "INV-03",
+          "name": "Maker/Taker Fee Ledger Parity",
+          "description": "Fees and slippage are non-negative, strictly tracked whenever fills occur under non-zero exchange fee rates, and zero when no fills occur.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 9960,
+          "failures": 0
+        },
+        {
+          "id": "INV-04",
+          "name": "Tick/Lot & Precision Integrity",
+          "description": "Order sizes stay positive and finite across micro-cap ($0.03) altcoins through $100k+ BTC without zero-quantity or NaN fills.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 9960,
+          "failures": 0
+        },
+        {
+          "id": "INV-05",
+          "name": "Budget & Max-Loss Cap Guard",
+          "description": "No synthetic cash creation without sells; configured budget, reserve caps, and max-loss halts are respected cleanly.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 9960,
+          "failures": 0
+        },
+        {
+          "id": "INV-06",
+          "name": "Zero Unrelated Portfolio Bleed",
+          "description": "Total base units sold never exceed the bot's explicit starting crypto plus coins acquired by that bot alone.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 9960,
+          "failures": 0
+        },
+        {
+          "id": "INV-07",
+          "name": "Strict Closed-Candle / Zero Lookahead",
+          "description": "Perturbing future candles after bar t produces bit-identical state up to bar t on indicator and signal strategies.",
+          "status": "pass",
+          "checksExecuted": 421,
+          "tradedChecksExecuted": 420,
+          "failures": 0
+        },
+        {
+          "id": "INV-08",
+          "name": "Restart / Serialization Idempotency",
+          "description": "Mid-run JSON state serialization and reload produces bit-identical ending equity, balances, and fill counts.",
+          "status": "pass",
+          "checksExecuted": 508,
+          "tradedChecksExecuted": 507,
+          "failures": 0
+        }
+      ],
+      "regimeSuitability": {
+        "summaryTag": "Choppy Coin Stacking",
+        "bestFor": [
+          "Oscillating pairs where retaining leftover base coins at $0 cost basis is the goal.",
+          "Moderate volatility swings that repeatedly fill paired buy and partial-sell cycles.",
+          "Multi-week spot accumulation on assets you already intend to hold long-term."
+        ],
+        "avoidWhen": [
+          "Illiquid or micro-budget setups where partial sell slices fall below exchange minimum lot size.",
+          "Prolonged structural downtrends where accumulated coins lose USD value alongside inventory.",
+          "Narrow spreads where fee recovery leaves negligible leftover coin per cycle."
+        ],
+        "regimeFit": {
+          "bullTrend": "workable",
+          "bearDowntrend": "caution",
+          "sidewaysChop": "ideal",
+          "highVolWhipsaw": "ideal",
+          "flashCrash": "caution"
+        },
+        "recommendedParamsNote": "Verify each rung's partial sell quantity comfortably exceeds your exchange's minimum order notional."
+      },
+      "benchmarks": [
+        {
+          "regime": "bullTrend",
+          "label": "Bull Trend",
+          "runs": 1859,
+          "activeRunPct": 98,
+          "medianReturnPct": 1.46,
+          "medianVsHodlPct": -23.1,
+          "medianMaxDrawdownPct": 1.44,
+          "medianTotalTrades": 12,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "bearDowntrend",
+          "label": "Bear Downtrend",
+          "runs": 1454,
+          "activeRunPct": 100,
+          "medianReturnPct": -0.74,
+          "medianVsHodlPct": 17.07,
+          "medianMaxDrawdownPct": 3.16,
+          "medianTotalTrades": 12,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "sidewaysChop",
+          "label": "Sideways Chop",
+          "runs": 1455,
+          "activeRunPct": 99.9,
+          "medianReturnPct": 1.01,
+          "medianVsHodlPct": -1.71,
+          "medianMaxDrawdownPct": 1.31,
+          "medianTotalTrades": 12,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "highVolWhipsaw",
+          "label": "High-Vol Whipsaw",
+          "runs": 670,
+          "activeRunPct": 100,
+          "medianReturnPct": 1.67,
+          "medianVsHodlPct": 5.11,
+          "medianMaxDrawdownPct": 2.74,
+          "medianTotalTrades": 22,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "flashCrash",
+          "label": "Flash Crash",
+          "runs": 4562,
+          "activeRunPct": 100,
+          "medianReturnPct": -0.63,
+          "medianVsHodlPct": 27.5,
+          "medianMaxDrawdownPct": 6.97,
+          "medianTotalTrades": 22,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        }
+      ],
+      "complianceNote": "Simulated / Hypothetical Engineering Verification — Forge Hangar is a local-first, non-custodial execution tool, not financial advice. Simulation metrics test software math integrity across historical & stress regimes, do not project future profits, past performance does not guarantee future results, results are not typical, and live spot trading involves substantial risk of loss."
+    },
+    {
+      "id": "infinity-grid",
+      "name": "Infinity Grid",
+      "shortName": "Infinity Grid",
+      "category": "grids",
+      "comingSoon": false,
+      "hqEnabled": true,
+      "artPath": "/bot-packs/forge-mecha/infinity-grid.png",
+      "description": "Keeps constant coin value above a lower floor with no upper price ceiling and optional Coin-Keep.",
+      "formulaPreview": "P_k = P_lower * (1 + g)^k | V_target = C_0 / (1 + N_down * g / (1 + g)) | kappa in [0%, 50%]",
+      "status": "verified",
+      "stage": "release",
+      "runsCompleted": 10000,
+      "runsRequired": 10000,
+      "mathDiscrepancies": 0,
+      "engineVersionHash": "cb172d141fcdfca4",
+      "lastRunAt": "2026-12-27T00:05:40.652Z",
+      "targetRelease": "v0.11.0",
+      "bucketCounts": {
+        "core-historical": 2400,
+        "reverse-replay": 1200,
+        "monte-carlo": 5000,
+        "adversarial": 1400
+      },
+      "invariants": [
+        {
+          "id": "INV-01",
+          "name": "Equity & P&L Conservation",
+          "description": "Ending equity matches mark-to-market balances (quote + base * markPrice) and net-of-fee starting equity + realized + unrealized P&L without double-counting fees.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-02",
+          "name": "Non-Negative & Finite Balances",
+          "description": "Quote cash, base inventory, equity, average cost, and drawdown remain strictly finite (no NaN/Infinity) and non-negative across every tick.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-03",
+          "name": "Maker/Taker Fee Ledger Parity",
+          "description": "Fees and slippage are non-negative, strictly tracked whenever fills occur under non-zero exchange fee rates, and zero when no fills occur.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-04",
+          "name": "Tick/Lot & Precision Integrity",
+          "description": "Order sizes stay positive and finite across micro-cap ($0.03) altcoins through $100k+ BTC without zero-quantity or NaN fills.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-05",
+          "name": "Budget & Max-Loss Cap Guard",
+          "description": "No synthetic cash creation without sells; configured budget, reserve caps, and max-loss halts are respected cleanly.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-06",
+          "name": "Zero Unrelated Portfolio Bleed",
+          "description": "Total base units sold never exceed the bot's explicit starting crypto plus coins acquired by that bot alone.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-07",
+          "name": "Strict Closed-Candle / Zero Lookahead",
+          "description": "Perturbing future candles after bar t produces bit-identical state up to bar t on indicator and signal strategies.",
+          "status": "pass",
+          "checksExecuted": 421,
+          "tradedChecksExecuted": 421,
+          "failures": 0
+        },
+        {
+          "id": "INV-08",
+          "name": "Restart / Serialization Idempotency",
+          "description": "Mid-run JSON state serialization and reload produces bit-identical ending equity, balances, and fill counts.",
+          "status": "pass",
+          "checksExecuted": 508,
+          "tradedChecksExecuted": 508,
+          "failures": 0
+        }
+      ],
+      "regimeSuitability": {
+        "summaryTag": "Uncapped Uptrend Ranges",
+        "bestFor": [
+          "Expanding bull markets and wide ranges where a fixed upper grid ceiling would halt early.",
+          "Constant-value geometric rebalancing above a user-defined lower price floor.",
+          "Optional Coin-Keep allocation to isolate a fraction of each step surplus."
+        ],
+        "avoidWhen": [
+          "Deep bear markets below your configured lower floor where all quote converts to base.",
+          "Tight dead-flat ranges that never cross a geometric step threshold.",
+          "Unmonitored flash crashes without a hard max-loss guardrail."
+        ],
+        "regimeFit": {
+          "bullTrend": "ideal",
+          "bearDowntrend": "avoid",
+          "sidewaysChop": "workable",
+          "highVolWhipsaw": "workable",
+          "flashCrash": "avoid"
+        },
+        "recommendedParamsNote": "Place the lower floor realistically below recent swing support and size geometric step % above fee breakeven."
+      },
+      "benchmarks": [
+        {
+          "regime": "bullTrend",
+          "label": "Bull Trend",
+          "runs": 1915,
+          "activeRunPct": 100,
+          "medianReturnPct": 20.72,
+          "medianVsHodlPct": -3.12,
+          "medianMaxDrawdownPct": 11.74,
+          "medianTotalTrades": 128,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "bearDowntrend",
+          "label": "Bear Downtrend",
+          "runs": 1470,
+          "activeRunPct": 100,
+          "medianReturnPct": -15.16,
+          "medianVsHodlPct": 2.14,
+          "medianMaxDrawdownPct": 22.01,
+          "medianTotalTrades": 72,
+          "haltRatePct": 2.1,
+          "riskHaltRatePct": 2.1
+        },
+        {
+          "regime": "sidewaysChop",
+          "label": "Sideways Chop",
+          "runs": 1379,
+          "activeRunPct": 100,
+          "medianReturnPct": 2.56,
+          "medianVsHodlPct": -0.2,
+          "medianMaxDrawdownPct": 8.81,
+          "medianTotalTrades": 29,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "highVolWhipsaw",
+          "label": "High-Vol Whipsaw",
+          "runs": 673,
+          "activeRunPct": 100,
+          "medianReturnPct": -2.89,
+          "medianVsHodlPct": 0.76,
+          "medianMaxDrawdownPct": 18.54,
+          "medianTotalTrades": 126,
+          "haltRatePct": 1.2,
+          "riskHaltRatePct": 1.2
+        },
+        {
+          "regime": "flashCrash",
+          "label": "Flash Crash",
+          "runs": 4563,
+          "activeRunPct": 100,
+          "medianReturnPct": -20.36,
+          "medianVsHodlPct": 6.18,
+          "medianMaxDrawdownPct": 32.39,
+          "medianTotalTrades": 211,
+          "haltRatePct": 7.7,
+          "riskHaltRatePct": 7.7
+        }
+      ],
+      "complianceNote": "Simulated / Hypothetical Engineering Verification — Forge Hangar is a local-first, non-custodial execution tool, not financial advice. Simulation metrics test software math integrity across historical & stress regimes, do not project future profits, past performance does not guarantee future results, results are not typical, and live spot trading involves substantial risk of loss."
+    },
+    {
+      "id": "volatility-grid",
+      "name": "ATR / SBOT Grid",
+      "shortName": "ATR Grid",
+      "category": "grids",
+      "comingSoon": false,
+      "hqEnabled": true,
+      "artPath": "/bot-packs/forge-mecha/volatility-grid.png",
+      "description": "Derives rung width from ATR volatility and optionally weights capital closer to live price.",
+      "formulaPreview": "step% = max(1.5 * feeBreakeven%, (ATR / P) * mult * 100) | w_i proportional to exp(-lambda * rank_i)",
+      "status": "verified",
+      "stage": "release",
+      "runsCompleted": 10000,
+      "runsRequired": 10000,
+      "mathDiscrepancies": 0,
+      "engineVersionHash": "69aa17ed184edc23",
+      "lastRunAt": "2026-12-27T00:05:40.652Z",
+      "targetRelease": "v0.11.0",
+      "bucketCounts": {
+        "core-historical": 2400,
+        "reverse-replay": 1200,
+        "monte-carlo": 5000,
+        "adversarial": 1400
+      },
+      "invariants": [
+        {
+          "id": "INV-01",
+          "name": "Equity & P&L Conservation",
+          "description": "Ending equity matches mark-to-market balances (quote + base * markPrice) and net-of-fee starting equity + realized + unrealized P&L without double-counting fees.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-02",
+          "name": "Non-Negative & Finite Balances",
+          "description": "Quote cash, base inventory, equity, average cost, and drawdown remain strictly finite (no NaN/Infinity) and non-negative across every tick.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-03",
+          "name": "Maker/Taker Fee Ledger Parity",
+          "description": "Fees and slippage are non-negative, strictly tracked whenever fills occur under non-zero exchange fee rates, and zero when no fills occur.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-04",
+          "name": "Tick/Lot & Precision Integrity",
+          "description": "Order sizes stay positive and finite across micro-cap ($0.03) altcoins through $100k+ BTC without zero-quantity or NaN fills.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-05",
+          "name": "Budget & Max-Loss Cap Guard",
+          "description": "No synthetic cash creation without sells; configured budget, reserve caps, and max-loss halts are respected cleanly.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-06",
+          "name": "Zero Unrelated Portfolio Bleed",
+          "description": "Total base units sold never exceed the bot's explicit starting crypto plus coins acquired by that bot alone.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-07",
+          "name": "Strict Closed-Candle / Zero Lookahead",
+          "description": "Perturbing future candles after bar t produces bit-identical state up to bar t on indicator and signal strategies.",
+          "status": "pass",
+          "checksExecuted": 421,
+          "tradedChecksExecuted": 421,
+          "failures": 0
+        },
+        {
+          "id": "INV-08",
+          "name": "Restart / Serialization Idempotency",
+          "description": "Mid-run JSON state serialization and reload produces bit-identical ending equity, balances, and fill counts.",
+          "status": "pass",
+          "checksExecuted": 508,
+          "tradedChecksExecuted": 508,
+          "failures": 0
+        }
+      ],
+      "regimeSuitability": {
+        "summaryTag": "ATR-Adaptive Volatile Ranges",
+        "bestFor": [
+          "Volatile range-bound pairs where static narrow grids over-trade noise.",
+          "Center-weighted capital concentration closer to current live market price.",
+          "Pairs experiencing shifting intraday ATR swings."
+        ],
+        "avoidWhen": [
+          "One-way structural crashes where even ATR-widened rungs stack underwater inventory.",
+          "Very small budgets where center-weighted outer rungs drop below exchange minimums.",
+          "Ultra-low-volatility stable pairs where ATR collapses near fee drag."
+        ],
+        "regimeFit": {
+          "bullTrend": "workable",
+          "bearDowntrend": "avoid",
+          "sidewaysChop": "ideal",
+          "highVolWhipsaw": "ideal",
+          "flashCrash": "caution"
+        },
+        "recommendedParamsNote": "ATR rung width locks at creation time for deterministic caps; review after major volatility regime shifts."
+      },
+      "benchmarks": [
+        {
+          "regime": "bullTrend",
+          "label": "Bull Trend",
+          "runs": 1864,
+          "activeRunPct": 100,
+          "medianReturnPct": 11.45,
+          "medianVsHodlPct": -13.55,
+          "medianMaxDrawdownPct": 5.87,
+          "medianTotalTrades": 11,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "bearDowntrend",
+          "label": "Bear Downtrend",
+          "runs": 1423,
+          "activeRunPct": 100,
+          "medianReturnPct": -7,
+          "medianVsHodlPct": 9.49,
+          "medianMaxDrawdownPct": 12.57,
+          "medianTotalTrades": 13,
+          "haltRatePct": 0.9,
+          "riskHaltRatePct": 0.9
+        },
+        {
+          "regime": "sidewaysChop",
+          "label": "Sideways Chop",
+          "runs": 1430,
+          "activeRunPct": 100,
+          "medianReturnPct": 2.28,
+          "medianVsHodlPct": 0.11,
+          "medianMaxDrawdownPct": 3.91,
+          "medianTotalTrades": 17,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "highVolWhipsaw",
+          "label": "High-Vol Whipsaw",
+          "runs": 670,
+          "activeRunPct": 100,
+          "medianReturnPct": 3.58,
+          "medianVsHodlPct": 6.03,
+          "medianMaxDrawdownPct": 8.6,
+          "medianTotalTrades": 22,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "flashCrash",
+          "label": "Flash Crash",
+          "runs": 4613,
+          "activeRunPct": 100,
+          "medianReturnPct": -8.74,
+          "medianVsHodlPct": 15.52,
+          "medianMaxDrawdownPct": 20.79,
+          "medianTotalTrades": 14,
+          "haltRatePct": 2.3,
+          "riskHaltRatePct": 2.3
+        }
+      ],
+      "complianceNote": "Simulated / Hypothetical Engineering Verification — Forge Hangar is a local-first, non-custodial execution tool, not financial advice. Simulation metrics test software math integrity across historical & stress regimes, do not project future profits, past performance does not guarantee future results, results are not typical, and live spot trading involves substantial risk of loss."
+    },
+    {
+      "id": "reentry",
+      "name": "Re-entry Grid (Avg-Cost Recovery)",
+      "shortName": "Re-entry (Bag)",
+      "category": "dip-dca",
+      "comingSoon": false,
+      "hqEnabled": true,
+      "artPath": "/bot-packs/forge-mecha/reentry.png",
+      "description": "Starts sell-first from existing base inventory to unwind near your profit line or re-buy dips.",
+      "formulaPreview": "Sell rungs >= profitFloor | Optional re-buy funded strictly by realized sell proceeds",
+      "status": "verified",
+      "stage": "release",
+      "runsCompleted": 10000,
+      "runsRequired": 10000,
+      "mathDiscrepancies": 0,
+      "engineVersionHash": "6261c95dc353080d",
+      "lastRunAt": "2026-12-27T00:05:40.652Z",
+      "targetRelease": "v0.11.0",
+      "bucketCounts": {
+        "core-historical": 2400,
+        "reverse-replay": 1200,
+        "monte-carlo": 5000,
+        "adversarial": 1400
+      },
+      "invariants": [
+        {
+          "id": "INV-01",
+          "name": "Equity & P&L Conservation",
+          "description": "Ending equity matches mark-to-market balances (quote + base * markPrice) and net-of-fee starting equity + realized + unrealized P&L without double-counting fees.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 6901,
+          "failures": 0
+        },
+        {
+          "id": "INV-02",
+          "name": "Non-Negative & Finite Balances",
+          "description": "Quote cash, base inventory, equity, average cost, and drawdown remain strictly finite (no NaN/Infinity) and non-negative across every tick.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 6901,
+          "failures": 0
+        },
+        {
+          "id": "INV-03",
+          "name": "Maker/Taker Fee Ledger Parity",
+          "description": "Fees and slippage are non-negative, strictly tracked whenever fills occur under non-zero exchange fee rates, and zero when no fills occur.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 6901,
+          "failures": 0
+        },
+        {
+          "id": "INV-04",
+          "name": "Tick/Lot & Precision Integrity",
+          "description": "Order sizes stay positive and finite across micro-cap ($0.03) altcoins through $100k+ BTC without zero-quantity or NaN fills.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 6901,
+          "failures": 0
+        },
+        {
+          "id": "INV-05",
+          "name": "Budget & Max-Loss Cap Guard",
+          "description": "No synthetic cash creation without sells; configured budget, reserve caps, and max-loss halts are respected cleanly.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 6901,
+          "failures": 0
+        },
+        {
+          "id": "INV-06",
+          "name": "Zero Unrelated Portfolio Bleed",
+          "description": "Total base units sold never exceed the bot's explicit starting crypto plus coins acquired by that bot alone.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 6901,
+          "failures": 0
+        },
+        {
+          "id": "INV-07",
+          "name": "Strict Closed-Candle / Zero Lookahead",
+          "description": "Perturbing future candles after bar t produces bit-identical state up to bar t on indicator and signal strategies.",
+          "status": "pass",
+          "checksExecuted": 421,
+          "tradedChecksExecuted": 330,
+          "failures": 0
+        },
+        {
+          "id": "INV-08",
+          "name": "Restart / Serialization Idempotency",
+          "description": "Mid-run JSON state serialization and reload produces bit-identical ending equity, balances, and fill counts.",
+          "status": "pass",
+          "checksExecuted": 508,
+          "tradedChecksExecuted": 318,
+          "failures": 0
+        }
+      ],
+      "regimeSuitability": {
+        "summaryTag": "Existing Bag Recovery ($0 Cash)",
+        "bestFor": [
+          "Unwinding an existing spot coin position sell-first without adding fresh USD cash.",
+          "Setting a clear profit floor while optionally recycling realized proceeds into lower dip re-buys.",
+          "Recovering underwater positions during range bounces."
+        ],
+        "avoidWhen": [
+          "Starting from pure USD with zero existing base inventory.",
+          "Emergency immediate liquidation where staged limit sell rungs may sit unfilled.",
+          "Free-falling assets that never bounce up to the lowest sell rung."
+        ],
+        "regimeFit": {
+          "bullTrend": "ideal",
+          "bearDowntrend": "caution",
+          "sidewaysChop": "ideal",
+          "highVolWhipsaw": "workable",
+          "flashCrash": "avoid"
+        },
+        "recommendedParamsNote": "Enter your exact average bag cost so the Profit Line guard protects against unintended underwater sells."
+      },
+      "benchmarks": [
+        {
+          "regime": "bullTrend",
+          "label": "Bull Trend",
+          "runs": 1875,
+          "activeRunPct": 100,
+          "medianReturnPct": 15.58,
+          "medianVsHodlPct": -8.39,
+          "medianMaxDrawdownPct": 7.62,
+          "medianTotalTrades": 5,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "bearDowntrend",
+          "label": "Bear Downtrend",
+          "runs": 1463,
+          "activeRunPct": 42.5,
+          "medianReturnPct": -16.15,
+          "medianVsHodlPct": 0,
+          "medianMaxDrawdownPct": 22.77,
+          "medianTotalTrades": 0,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "sidewaysChop",
+          "label": "Sideways Chop",
+          "runs": 1400,
+          "activeRunPct": 88.2,
+          "medianReturnPct": 3.91,
+          "medianVsHodlPct": 0,
+          "medianMaxDrawdownPct": 5.99,
+          "medianTotalTrades": 4,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "highVolWhipsaw",
+          "label": "High-Vol Whipsaw",
+          "runs": 687,
+          "activeRunPct": 88.2,
+          "medianReturnPct": 2.16,
+          "medianVsHodlPct": 3.74,
+          "medianMaxDrawdownPct": 11.98,
+          "medianTotalTrades": 3,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "flashCrash",
+          "label": "Flash Crash",
+          "runs": 4575,
+          "activeRunPct": 56,
+          "medianReturnPct": -19.28,
+          "medianVsHodlPct": 0,
+          "medianMaxDrawdownPct": 33.31,
+          "medianTotalTrades": 1,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        }
+      ],
+      "complianceNote": "Simulated / Hypothetical Engineering Verification — Forge Hangar is a local-first, non-custodial execution tool, not financial advice. Simulation metrics test software math integrity across historical & stress regimes, do not project future profits, past performance does not guarantee future results, results are not typical, and live spot trading involves substantial risk of loss."
+    },
+    {
+      "id": "swing",
+      "name": "Swing Dip",
+      "shortName": "Swing Dip",
+      "category": "dip-dca",
+      "comingSoon": false,
+      "hqEnabled": true,
+      "artPath": "/bot-packs/forge-mecha/swing.png",
+      "description": "Watches a lookback high for your dip %, buys a single spot position, and exits on TP or SL.",
+      "formulaPreview": "Entry when P <= High(lookback) * (1 - drop%) | Exit at P >= TP or P <= SL",
+      "status": "verified",
+      "stage": "release",
+      "runsCompleted": 10000,
+      "runsRequired": 10000,
+      "mathDiscrepancies": 0,
+      "engineVersionHash": "e0b5f6398c6b50ab",
+      "lastRunAt": "2026-12-27T00:05:40.652Z",
+      "targetRelease": "v0.11.0",
+      "bucketCounts": {
+        "core-historical": 2400,
+        "reverse-replay": 1200,
+        "monte-carlo": 5000,
+        "adversarial": 1400
+      },
+      "invariants": [
+        {
+          "id": "INV-01",
+          "name": "Equity & P&L Conservation",
+          "description": "Ending equity matches mark-to-market balances (quote + base * markPrice) and net-of-fee starting equity + realized + unrealized P&L without double-counting fees.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 3435,
+          "failures": 0
+        },
+        {
+          "id": "INV-02",
+          "name": "Non-Negative & Finite Balances",
+          "description": "Quote cash, base inventory, equity, average cost, and drawdown remain strictly finite (no NaN/Infinity) and non-negative across every tick.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 3435,
+          "failures": 0
+        },
+        {
+          "id": "INV-03",
+          "name": "Maker/Taker Fee Ledger Parity",
+          "description": "Fees and slippage are non-negative, strictly tracked whenever fills occur under non-zero exchange fee rates, and zero when no fills occur.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 3435,
+          "failures": 0
+        },
+        {
+          "id": "INV-04",
+          "name": "Tick/Lot & Precision Integrity",
+          "description": "Order sizes stay positive and finite across micro-cap ($0.03) altcoins through $100k+ BTC without zero-quantity or NaN fills.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 3435,
+          "failures": 0
+        },
+        {
+          "id": "INV-05",
+          "name": "Budget & Max-Loss Cap Guard",
+          "description": "No synthetic cash creation without sells; configured budget, reserve caps, and max-loss halts are respected cleanly.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 3435,
+          "failures": 0
+        },
+        {
+          "id": "INV-06",
+          "name": "Zero Unrelated Portfolio Bleed",
+          "description": "Total base units sold never exceed the bot's explicit starting crypto plus coins acquired by that bot alone.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 3435,
+          "failures": 0
+        },
+        {
+          "id": "INV-07",
+          "name": "Strict Closed-Candle / Zero Lookahead",
+          "description": "Perturbing future candles after bar t produces bit-identical state up to bar t on indicator and signal strategies.",
+          "status": "pass",
+          "checksExecuted": 421,
+          "tradedChecksExecuted": 128,
+          "failures": 0
+        },
+        {
+          "id": "INV-08",
+          "name": "Restart / Serialization Idempotency",
+          "description": "Mid-run JSON state serialization and reload produces bit-identical ending equity, balances, and fill counts.",
+          "status": "pass",
+          "checksExecuted": 508,
+          "tradedChecksExecuted": 145,
+          "failures": 0
+        }
+      ],
+      "regimeSuitability": {
+        "summaryTag": "Single-Entry Pullback Swings",
+        "bestFor": [
+          "Pullbacks inside healthy ranges or gentle uptrends that bounce back to take-profit.",
+          "Traders wanting strict one-position-at-a-time exposure with clear TP, SL, and max-hold limits.",
+          "Liquid pairs with tight bid/ask spreads."
+        ],
+        "avoidWhen": [
+          "Straight-down capitulation where buying the first dip catches a falling knife.",
+          "Low-volatility flat markets that never trigger the configured drop %.",
+          "Wide-spread illiquid pairs where spread limits repeatedly skip fills."
+        ],
+        "regimeFit": {
+          "bullTrend": "workable",
+          "bearDowntrend": "caution",
+          "sidewaysChop": "ideal",
+          "highVolWhipsaw": "workable",
+          "flashCrash": "avoid"
+        },
+        "recommendedParamsNote": "Pair drop % with realistic stop-loss and max-hold hours so stale positions do not tie up capital."
+      },
+      "benchmarks": [
+        {
+          "regime": "bullTrend",
+          "label": "Bull Trend",
+          "runs": 1915,
+          "activeRunPct": 30.5,
+          "medianReturnPct": 0,
+          "medianVsHodlPct": -20.28,
+          "medianMaxDrawdownPct": 0,
+          "medianTotalTrades": 0,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "bearDowntrend",
+          "label": "Bear Downtrend",
+          "runs": 1483,
+          "activeRunPct": 58.9,
+          "medianReturnPct": -2.08,
+          "medianVsHodlPct": 12.94,
+          "medianMaxDrawdownPct": 6.82,
+          "medianTotalTrades": 5,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "sidewaysChop",
+          "label": "Sideways Chop",
+          "runs": 1402,
+          "activeRunPct": 72,
+          "medianReturnPct": 0.53,
+          "medianVsHodlPct": -0.54,
+          "medianMaxDrawdownPct": 2,
+          "medianTotalTrades": 3,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "highVolWhipsaw",
+          "label": "High-Vol Whipsaw",
+          "runs": 689,
+          "activeRunPct": 44.7,
+          "medianReturnPct": 0,
+          "medianVsHodlPct": 2.41,
+          "medianMaxDrawdownPct": 0,
+          "medianTotalTrades": 0,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "flashCrash",
+          "label": "Flash Crash",
+          "runs": 4511,
+          "activeRunPct": 14.6,
+          "medianReturnPct": 0,
+          "medianVsHodlPct": 27.13,
+          "medianMaxDrawdownPct": 0,
+          "medianTotalTrades": 0,
+          "haltRatePct": 0.2,
+          "riskHaltRatePct": 0.2
+        }
+      ],
+      "complianceNote": "Simulated / Hypothetical Engineering Verification — Forge Hangar is a local-first, non-custodial execution tool, not financial advice. Simulation metrics test software math integrity across historical & stress regimes, do not project future profits, past performance does not guarantee future results, results are not typical, and live spot trading involves substantial risk of loss."
+    },
+    {
+      "id": "trailing-buy",
+      "name": "Trailing Buy Sniper",
+      "shortName": "Trailing Buy",
+      "category": "dip-dca",
+      "comingSoon": false,
+      "hqEnabled": true,
+      "artPath": "/bot-packs/forge-mecha/trailing-buy.png",
+      "description": "Arms after a dip and tracks lower prices until a bounce reversal triggers entry.",
+      "formulaPreview": "Low_t = min(Low_{t-1}, P_t) | Buy when P_t >= Low_t * (1 + bounce%)",
+      "status": "verified",
+      "stage": "release",
+      "runsCompleted": 10000,
+      "runsRequired": 10000,
+      "mathDiscrepancies": 0,
+      "engineVersionHash": "98aab5012378527d",
+      "lastRunAt": "2026-12-27T00:05:40.652Z",
+      "targetRelease": "v0.11.0",
+      "bucketCounts": {
+        "core-historical": 2400,
+        "reverse-replay": 1200,
+        "monte-carlo": 5000,
+        "adversarial": 1400
+      },
+      "invariants": [
+        {
+          "id": "INV-01",
+          "name": "Equity & P&L Conservation",
+          "description": "Ending equity matches mark-to-market balances (quote + base * markPrice) and net-of-fee starting equity + realized + unrealized P&L without double-counting fees.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 3450,
+          "failures": 0
+        },
+        {
+          "id": "INV-02",
+          "name": "Non-Negative & Finite Balances",
+          "description": "Quote cash, base inventory, equity, average cost, and drawdown remain strictly finite (no NaN/Infinity) and non-negative across every tick.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 3450,
+          "failures": 0
+        },
+        {
+          "id": "INV-03",
+          "name": "Maker/Taker Fee Ledger Parity",
+          "description": "Fees and slippage are non-negative, strictly tracked whenever fills occur under non-zero exchange fee rates, and zero when no fills occur.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 3450,
+          "failures": 0
+        },
+        {
+          "id": "INV-04",
+          "name": "Tick/Lot & Precision Integrity",
+          "description": "Order sizes stay positive and finite across micro-cap ($0.03) altcoins through $100k+ BTC without zero-quantity or NaN fills.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 3450,
+          "failures": 0
+        },
+        {
+          "id": "INV-05",
+          "name": "Budget & Max-Loss Cap Guard",
+          "description": "No synthetic cash creation without sells; configured budget, reserve caps, and max-loss halts are respected cleanly.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 3450,
+          "failures": 0
+        },
+        {
+          "id": "INV-06",
+          "name": "Zero Unrelated Portfolio Bleed",
+          "description": "Total base units sold never exceed the bot's explicit starting crypto plus coins acquired by that bot alone.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 3450,
+          "failures": 0
+        },
+        {
+          "id": "INV-07",
+          "name": "Strict Closed-Candle / Zero Lookahead",
+          "description": "Perturbing future candles after bar t produces bit-identical state up to bar t on indicator and signal strategies.",
+          "status": "pass",
+          "checksExecuted": 421,
+          "tradedChecksExecuted": 139,
+          "failures": 0
+        },
+        {
+          "id": "INV-08",
+          "name": "Restart / Serialization Idempotency",
+          "description": "Mid-run JSON state serialization and reload produces bit-identical ending equity, balances, and fill counts.",
+          "status": "pass",
+          "checksExecuted": 508,
+          "tradedChecksExecuted": 166,
+          "failures": 0
+        }
+      ],
+      "regimeSuitability": {
+        "summaryTag": "Reversal Bounce Sniper",
+        "bestFor": [
+          "Sharp liquidation wicks and fast pullbacks where waiting for a confirmed bounce avoids early entries.",
+          "High-volatility sessions with distinct V-shaped intraday rebounds.",
+          "Traders preferring bounce confirmation over catching the first dip touch."
+        ],
+        "avoidWhen": [
+          "Slow grinding stair-step rallies that never dip enough to arm the sniper.",
+          "Dead-cat bounces inside prolonged bear trends that trigger entry then resume falling.",
+          "Bounce % set too wide, missing most of the recovery before filling."
+        ],
+        "regimeFit": {
+          "bullTrend": "workable",
+          "bearDowntrend": "caution",
+          "sidewaysChop": "workable",
+          "highVolWhipsaw": "ideal",
+          "flashCrash": "workable"
+        },
+        "recommendedParamsNote": "Keep bounce % proportional to the pair's typical hourly range and always pair with a stop-loss."
+      },
+      "benchmarks": [
+        {
+          "regime": "bullTrend",
+          "label": "Bull Trend",
+          "runs": 1896,
+          "activeRunPct": 30.6,
+          "medianReturnPct": 0,
+          "medianVsHodlPct": -24.88,
+          "medianMaxDrawdownPct": 0,
+          "medianTotalTrades": 0,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "bearDowntrend",
+          "label": "Bear Downtrend",
+          "runs": 1490,
+          "activeRunPct": 56.2,
+          "medianReturnPct": -5.6,
+          "medianVsHodlPct": 10.6,
+          "medianMaxDrawdownPct": 7.38,
+          "medianTotalTrades": 3,
+          "haltRatePct": 0.1,
+          "riskHaltRatePct": 0.1
+        },
+        {
+          "regime": "sidewaysChop",
+          "label": "Sideways Chop",
+          "runs": 1400,
+          "activeRunPct": 70.4,
+          "medianReturnPct": 0,
+          "medianVsHodlPct": -2.44,
+          "medianMaxDrawdownPct": 2.16,
+          "medianTotalTrades": 2,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "highVolWhipsaw",
+          "label": "High-Vol Whipsaw",
+          "runs": 736,
+          "activeRunPct": 44.4,
+          "medianReturnPct": 0,
+          "medianVsHodlPct": -1.38,
+          "medianMaxDrawdownPct": 0,
+          "medianTotalTrades": 0,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "flashCrash",
+          "label": "Flash Crash",
+          "runs": 4478,
+          "activeRunPct": 16.1,
+          "medianReturnPct": 0,
+          "medianVsHodlPct": 24.46,
+          "medianMaxDrawdownPct": 0,
+          "medianTotalTrades": 0,
+          "haltRatePct": 0.1,
+          "riskHaltRatePct": 0.1
+        }
+      ],
+      "complianceNote": "Simulated / Hypothetical Engineering Verification — Forge Hangar is a local-first, non-custodial execution tool, not financial advice. Simulation metrics test software math integrity across historical & stress regimes, do not project future profits, past performance does not guarantee future results, results are not typical, and live spot trading involves substantial risk of loss."
+    },
+    {
+      "id": "safety-dca",
+      "name": "Safety-Order DCA",
+      "shortName": "Safety DCA",
+      "category": "dip-dca",
+      "comingSoon": false,
+      "hqEnabled": true,
+      "artPath": "/bot-packs/forge-mecha/safety-dca.png",
+      "description": "Pairs a base entry with capped, stepped Safety Orders below price and a blended Take-Profit.",
+      "formulaPreview": "D_k = sum_{i=1..k} d * s_p^(i-1) | V_k = V_SO * s_v^(k-1) (s_v <= 2.0, N <= 25) | P_TP = VWAP * (1 + TP%) / (1 - f)",
+      "status": "verified",
+      "stage": "release",
+      "runsCompleted": 10000,
+      "runsRequired": 10000,
+      "mathDiscrepancies": 0,
+      "engineVersionHash": "c7bf34783c1d34a5",
+      "lastRunAt": "2026-12-27T00:05:40.652Z",
+      "targetRelease": "v0.11.0",
+      "bucketCounts": {
+        "core-historical": 2400,
+        "reverse-replay": 1200,
+        "monte-carlo": 5000,
+        "adversarial": 1400
+      },
+      "invariants": [
+        {
+          "id": "INV-01",
+          "name": "Equity & P&L Conservation",
+          "description": "Ending equity matches mark-to-market balances (quote + base * markPrice) and net-of-fee starting equity + realized + unrealized P&L without double-counting fees.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 8823,
+          "failures": 0
+        },
+        {
+          "id": "INV-02",
+          "name": "Non-Negative & Finite Balances",
+          "description": "Quote cash, base inventory, equity, average cost, and drawdown remain strictly finite (no NaN/Infinity) and non-negative across every tick.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 8823,
+          "failures": 0
+        },
+        {
+          "id": "INV-03",
+          "name": "Maker/Taker Fee Ledger Parity",
+          "description": "Fees and slippage are non-negative, strictly tracked whenever fills occur under non-zero exchange fee rates, and zero when no fills occur.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 8823,
+          "failures": 0
+        },
+        {
+          "id": "INV-04",
+          "name": "Tick/Lot & Precision Integrity",
+          "description": "Order sizes stay positive and finite across micro-cap ($0.03) altcoins through $100k+ BTC without zero-quantity or NaN fills.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 8823,
+          "failures": 0
+        },
+        {
+          "id": "INV-05",
+          "name": "Budget & Max-Loss Cap Guard",
+          "description": "No synthetic cash creation without sells; configured budget, reserve caps, and max-loss halts are respected cleanly.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 8823,
+          "failures": 0
+        },
+        {
+          "id": "INV-06",
+          "name": "Zero Unrelated Portfolio Bleed",
+          "description": "Total base units sold never exceed the bot's explicit starting crypto plus coins acquired by that bot alone.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 8823,
+          "failures": 0
+        },
+        {
+          "id": "INV-07",
+          "name": "Strict Closed-Candle / Zero Lookahead",
+          "description": "Perturbing future candles after bar t produces bit-identical state up to bar t on indicator and signal strategies.",
+          "status": "pass",
+          "checksExecuted": 421,
+          "tradedChecksExecuted": 318,
+          "failures": 0
+        },
+        {
+          "id": "INV-08",
+          "name": "Restart / Serialization Idempotency",
+          "description": "Mid-run JSON state serialization and reload produces bit-identical ending equity, balances, and fill counts.",
+          "status": "pass",
+          "checksExecuted": 508,
+          "tradedChecksExecuted": 388,
+          "failures": 0
+        }
+      ],
+      "regimeSuitability": {
+        "summaryTag": "Deep-Pullback Dip Ladder",
+        "bestFor": [
+          "Volatile pullbacks followed by partial recoveries back toward blended average entry.",
+          "Pre-funded stepped safety orders (capped volume scale <= 2.0, <= 25 orders) that lower deal VWAP.",
+          "Traders explicitly budgeting full worst-case safety-order reserve upfront."
+        ],
+        "avoidWhen": [
+          "Terminal multi-month bear cascades that exhaust every safety order without a stop-loss.",
+          "Under-funded accounts that cannot cover the planned safety ladder reserves.",
+          "Runaway rallies where only the small base order participates."
+        ],
+        "regimeFit": {
+          "bullTrend": "workable",
+          "bearDowntrend": "avoid",
+          "sidewaysChop": "ideal",
+          "highVolWhipsaw": "ideal",
+          "flashCrash": "caution"
+        },
+        "recommendedParamsNote": "Always inspect total reserved capital and max drawdown coverage before activating live mode."
+      },
+      "benchmarks": [
+        {
+          "regime": "bullTrend",
+          "label": "Bull Trend",
+          "runs": 1854,
+          "activeRunPct": 97.1,
+          "medianReturnPct": 7.52,
+          "medianVsHodlPct": -15.49,
+          "medianMaxDrawdownPct": 2.67,
+          "medianTotalTrades": 26,
+          "haltRatePct": 13.5,
+          "riskHaltRatePct": 13.5
+        },
+        {
+          "regime": "bearDowntrend",
+          "label": "Bear Downtrend",
+          "runs": 1491,
+          "activeRunPct": 92.3,
+          "medianReturnPct": -5.88,
+          "medianVsHodlPct": 11.93,
+          "medianMaxDrawdownPct": 8.86,
+          "medianTotalTrades": 6,
+          "haltRatePct": 59.2,
+          "riskHaltRatePct": 59.2
+        },
+        {
+          "regime": "sidewaysChop",
+          "label": "Sideways Chop",
+          "runs": 1435,
+          "activeRunPct": 98.1,
+          "medianReturnPct": 1.25,
+          "medianVsHodlPct": -0.71,
+          "medianMaxDrawdownPct": 1.86,
+          "medianTotalTrades": 9,
+          "haltRatePct": 2.6,
+          "riskHaltRatePct": 2.6
+        },
+        {
+          "regime": "highVolWhipsaw",
+          "label": "High-Vol Whipsaw",
+          "runs": 651,
+          "activeRunPct": 91.4,
+          "medianReturnPct": 0,
+          "medianVsHodlPct": 4.22,
+          "medianMaxDrawdownPct": 6.61,
+          "medianTotalTrades": 12,
+          "haltRatePct": 38.1,
+          "riskHaltRatePct": 38.1
+        },
+        {
+          "regime": "flashCrash",
+          "label": "Flash Crash",
+          "runs": 4569,
+          "activeRunPct": 79.7,
+          "medianReturnPct": -3.96,
+          "medianVsHodlPct": 21.49,
+          "medianMaxDrawdownPct": 9.81,
+          "medianTotalTrades": 10,
+          "haltRatePct": 75.4,
+          "riskHaltRatePct": 75.4
+        }
+      ],
+      "complianceNote": "Simulated / Hypothetical Engineering Verification — Forge Hangar is a local-first, non-custodial execution tool, not financial advice. Simulation metrics test software math integrity across historical & stress regimes, do not project future profits, past performance does not guarantee future results, results are not typical, and live spot trading involves substantial risk of loss."
+    },
+    {
+      "id": "trailing-tp",
+      "name": "Trailing Take-Profit",
+      "shortName": "Trailing-TP",
+      "category": "trend-smart",
+      "comingSoon": false,
+      "hqEnabled": true,
+      "artPath": "/bot-packs/forge-mecha/trailing-tp.png",
+      "description": "Tracks rally peaks above fee-adjusted breakeven and exits on a configured pullback %.",
+      "formulaPreview": "Peak_t = max(Peak_{t-1}, P_t) | Sell when P_t <= Peak_t * (1 - trail%) above breakeven",
+      "status": "verified",
+      "stage": "release",
+      "runsCompleted": 10000,
+      "runsRequired": 10000,
+      "mathDiscrepancies": 0,
+      "engineVersionHash": "96231a45681f92d4",
+      "lastRunAt": "2026-12-27T00:05:40.652Z",
+      "targetRelease": "v0.11.0",
+      "bucketCounts": {
+        "core-historical": 2400,
+        "reverse-replay": 1200,
+        "monte-carlo": 5000,
+        "adversarial": 1400
+      },
+      "invariants": [
+        {
+          "id": "INV-01",
+          "name": "Equity & P&L Conservation",
+          "description": "Ending equity matches mark-to-market balances (quote + base * markPrice) and net-of-fee starting equity + realized + unrealized P&L without double-counting fees.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-02",
+          "name": "Non-Negative & Finite Balances",
+          "description": "Quote cash, base inventory, equity, average cost, and drawdown remain strictly finite (no NaN/Infinity) and non-negative across every tick.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-03",
+          "name": "Maker/Taker Fee Ledger Parity",
+          "description": "Fees and slippage are non-negative, strictly tracked whenever fills occur under non-zero exchange fee rates, and zero when no fills occur.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-04",
+          "name": "Tick/Lot & Precision Integrity",
+          "description": "Order sizes stay positive and finite across micro-cap ($0.03) altcoins through $100k+ BTC without zero-quantity or NaN fills.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-05",
+          "name": "Budget & Max-Loss Cap Guard",
+          "description": "No synthetic cash creation without sells; configured budget, reserve caps, and max-loss halts are respected cleanly.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-06",
+          "name": "Zero Unrelated Portfolio Bleed",
+          "description": "Total base units sold never exceed the bot's explicit starting crypto plus coins acquired by that bot alone.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-07",
+          "name": "Strict Closed-Candle / Zero Lookahead",
+          "description": "Perturbing future candles after bar t produces bit-identical state up to bar t on indicator and signal strategies.",
+          "status": "pass",
+          "checksExecuted": 421,
+          "tradedChecksExecuted": 421,
+          "failures": 0
+        },
+        {
+          "id": "INV-08",
+          "name": "Restart / Serialization Idempotency",
+          "description": "Mid-run JSON state serialization and reload produces bit-identical ending equity, balances, and fill counts.",
+          "status": "pass",
+          "checksExecuted": 508,
+          "tradedChecksExecuted": 508,
+          "failures": 0
+        }
+      ],
+      "regimeSuitability": {
+        "summaryTag": "Momentum Rally Rider",
+        "bestFor": [
+          "Extended directional uptrends where fixed take-profit targets exit far too early.",
+          "Locking in rally highs above fee-adjusted breakeven and exiting on a chosen pullback %.",
+          "Trend continuation legs with clean higher highs."
+        ],
+        "avoidWhen": [
+          "Choppy whipsaw ranges where tight trail % gets shaken out right before reversals.",
+          "Immediate post-entry bear dumps before price ever clears fee-adjusted breakeven.",
+          "Flat low-volatility markets with minimal upside travel."
+        ],
+        "regimeFit": {
+          "bullTrend": "ideal",
+          "bearDowntrend": "avoid",
+          "sidewaysChop": "caution",
+          "highVolWhipsaw": "caution",
+          "flashCrash": "avoid"
+        },
+        "recommendedParamsNote": "Widen trail % slightly on high-beta altcoins so routine noise does not prematurely trigger exits."
+      },
+      "benchmarks": [
+        {
+          "regime": "bullTrend",
+          "label": "Bull Trend",
+          "runs": 1854,
+          "activeRunPct": 100,
+          "medianReturnPct": 5.43,
+          "medianVsHodlPct": -19.16,
+          "medianMaxDrawdownPct": 4.94,
+          "medianTotalTrades": 2,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "bearDowntrend",
+          "label": "Bear Downtrend",
+          "runs": 1474,
+          "activeRunPct": 100,
+          "medianReturnPct": -11.34,
+          "medianVsHodlPct": 5.62,
+          "medianMaxDrawdownPct": 16.54,
+          "medianTotalTrades": 1,
+          "haltRatePct": 2.1,
+          "riskHaltRatePct": 2.1
+        },
+        {
+          "regime": "sidewaysChop",
+          "label": "Sideways Chop",
+          "runs": 1452,
+          "activeRunPct": 100,
+          "medianReturnPct": 1.46,
+          "medianVsHodlPct": -0.31,
+          "medianMaxDrawdownPct": 4.71,
+          "medianTotalTrades": 2,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "highVolWhipsaw",
+          "label": "High-Vol Whipsaw",
+          "runs": 671,
+          "activeRunPct": 100,
+          "medianReturnPct": 1.81,
+          "medianVsHodlPct": 4.29,
+          "medianMaxDrawdownPct": 10.07,
+          "medianTotalTrades": 4,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "flashCrash",
+          "label": "Flash Crash",
+          "runs": 4549,
+          "activeRunPct": 100,
+          "medianReturnPct": -11.98,
+          "medianVsHodlPct": 12.29,
+          "medianMaxDrawdownPct": 23.09,
+          "medianTotalTrades": 4,
+          "haltRatePct": 5.9,
+          "riskHaltRatePct": 5.9
+        }
+      ],
+      "complianceNote": "Simulated / Hypothetical Engineering Verification — Forge Hangar is a local-first, non-custodial execution tool, not financial advice. Simulation metrics test software math integrity across historical & stress regimes, do not project future profits, past performance does not guarantee future results, results are not typical, and live spot trading involves substantial risk of loss."
+    },
+    {
+      "id": "smart-trade",
+      "name": "Smart Trade Multi-TP",
+      "shortName": "Smart Trade",
+      "category": "trend-smart",
+      "comingSoon": false,
+      "hqEnabled": true,
+      "artPath": "/bot-packs/forge-mecha/smart-trade.png",
+      "description": "Stages a scaled limit entry ladder, up to 5 Take-Profit tiers, optional trailing tail, and BE stop-move.",
+      "formulaPreview": "sum(sellPercent_i) = 100% (1..5 tiers) | Post-TP1 BE stop = filledVwap / (1 - f_exit)",
+      "status": "verified",
+      "stage": "release",
+      "runsCompleted": 10000,
+      "runsRequired": 10000,
+      "mathDiscrepancies": 0,
+      "engineVersionHash": "ab5eb697de71056c",
+      "lastRunAt": "2026-12-27T00:05:40.652Z",
+      "targetRelease": "v0.11.0",
+      "bucketCounts": {
+        "core-historical": 2400,
+        "reverse-replay": 1200,
+        "monte-carlo": 5000,
+        "adversarial": 1400
+      },
+      "invariants": [
+        {
+          "id": "INV-01",
+          "name": "Equity & P&L Conservation",
+          "description": "Ending equity matches mark-to-market balances (quote + base * markPrice) and net-of-fee starting equity + realized + unrealized P&L without double-counting fees.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-02",
+          "name": "Non-Negative & Finite Balances",
+          "description": "Quote cash, base inventory, equity, average cost, and drawdown remain strictly finite (no NaN/Infinity) and non-negative across every tick.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-03",
+          "name": "Maker/Taker Fee Ledger Parity",
+          "description": "Fees and slippage are non-negative, strictly tracked whenever fills occur under non-zero exchange fee rates, and zero when no fills occur.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-04",
+          "name": "Tick/Lot & Precision Integrity",
+          "description": "Order sizes stay positive and finite across micro-cap ($0.03) altcoins through $100k+ BTC without zero-quantity or NaN fills.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-05",
+          "name": "Budget & Max-Loss Cap Guard",
+          "description": "No synthetic cash creation without sells; configured budget, reserve caps, and max-loss halts are respected cleanly.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-06",
+          "name": "Zero Unrelated Portfolio Bleed",
+          "description": "Total base units sold never exceed the bot's explicit starting crypto plus coins acquired by that bot alone.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-07",
+          "name": "Strict Closed-Candle / Zero Lookahead",
+          "description": "Perturbing future candles after bar t produces bit-identical state up to bar t on indicator and signal strategies.",
+          "status": "pass",
+          "checksExecuted": 421,
+          "tradedChecksExecuted": 421,
+          "failures": 0
+        },
+        {
+          "id": "INV-08",
+          "name": "Restart / Serialization Idempotency",
+          "description": "Mid-run JSON state serialization and reload produces bit-identical ending equity, balances, and fill counts.",
+          "status": "pass",
+          "checksExecuted": 508,
+          "tradedChecksExecuted": 508,
+          "failures": 0
+        }
+      ],
+      "regimeSuitability": {
+        "summaryTag": "Planned Multi-TP Swing",
+        "bestFor": [
+          "Structured swing plans combining a scaled limit entry ladder with up to 5 partial TP targets.",
+          "De-risking early via post-TP1 breakeven stop moves while letting a trailing final slice run.",
+          "Directional breakouts or range-bottom setups with defined invalidation."
+        ],
+        "avoidWhen": [
+          "Tiny order budgets where splitting across 5 TP slices breaches exchange minimum lot sizes.",
+          "Rapid whipsaw chop that stops out before TP1 is reached.",
+          "Hands-off infinite looping without manual re-planning."
+        ],
+        "regimeFit": {
+          "bullTrend": "ideal",
+          "bearDowntrend": "caution",
+          "sidewaysChop": "workable",
+          "highVolWhipsaw": "workable",
+          "flashCrash": "caution"
+        },
+        "recommendedParamsNote": "Confirm all take-profit slice percentages sum to 100% and each slice clears exchange minimums."
+      },
+      "benchmarks": [
+        {
+          "regime": "bullTrend",
+          "label": "Bull Trend",
+          "runs": 1822,
+          "activeRunPct": 100,
+          "medianReturnPct": 0.9,
+          "medianVsHodlPct": -23.49,
+          "medianMaxDrawdownPct": 1.07,
+          "medianTotalTrades": 4,
+          "haltRatePct": 95,
+          "riskHaltRatePct": 95
+        },
+        {
+          "regime": "bearDowntrend",
+          "label": "Bear Downtrend",
+          "runs": 1490,
+          "activeRunPct": 100,
+          "medianReturnPct": -3.49,
+          "medianVsHodlPct": 14.34,
+          "medianMaxDrawdownPct": 5.01,
+          "medianTotalTrades": 4,
+          "haltRatePct": 99.3,
+          "riskHaltRatePct": 99.3
+        },
+        {
+          "regime": "sidewaysChop",
+          "label": "Sideways Chop",
+          "runs": 1413,
+          "activeRunPct": 100,
+          "medianReturnPct": 0.53,
+          "medianVsHodlPct": -1.27,
+          "medianMaxDrawdownPct": 1.69,
+          "medianTotalTrades": 4,
+          "haltRatePct": 68.2,
+          "riskHaltRatePct": 68.2
+        },
+        {
+          "regime": "highVolWhipsaw",
+          "label": "High-Vol Whipsaw",
+          "runs": 706,
+          "activeRunPct": 100,
+          "medianReturnPct": 0.12,
+          "medianVsHodlPct": 1.42,
+          "medianMaxDrawdownPct": 2.26,
+          "medianTotalTrades": 4,
+          "haltRatePct": 99.4,
+          "riskHaltRatePct": 99.4
+        },
+        {
+          "regime": "flashCrash",
+          "label": "Flash Crash",
+          "runs": 4569,
+          "activeRunPct": 100,
+          "medianReturnPct": -0.19,
+          "medianVsHodlPct": 24.11,
+          "medianMaxDrawdownPct": 1.74,
+          "medianTotalTrades": 4,
+          "haltRatePct": 100,
+          "riskHaltRatePct": 100
+        }
+      ],
+      "complianceNote": "Simulated / Hypothetical Engineering Verification — Forge Hangar is a local-first, non-custodial execution tool, not financial advice. Simulation metrics test software math integrity across historical & stress regimes, do not project future profits, past performance does not guarantee future results, results are not typical, and live spot trading involves substantial risk of loss."
+    },
+    {
+      "id": "mean-reversion",
+      "name": "Mean Reversion (BB+RSI+ADX)",
+      "shortName": "Mean Reversion",
+      "category": "trend-smart",
+      "comingSoon": false,
+      "hqEnabled": true,
+      "artPath": "/bot-packs/forge-mecha/mean-reversion.png",
+      "description": "Evaluates closed OHLC candles for lower Bollinger Band + oversold RSI entries under an ADX ceiling.",
+      "formulaPreview": "Buy on bar close: C <= BB_lower && RSI <= oversold && ADX <= adxMax | Exit: target / SL / maxBars",
+      "status": "verified",
+      "stage": "release",
+      "runsCompleted": 10000,
+      "runsRequired": 10000,
+      "mathDiscrepancies": 0,
+      "engineVersionHash": "3081927d6ee1102f",
+      "lastRunAt": "2026-12-27T00:05:40.652Z",
+      "targetRelease": "v0.11.0",
+      "bucketCounts": {
+        "core-historical": 2400,
+        "reverse-replay": 1200,
+        "monte-carlo": 5000,
+        "adversarial": 1400
+      },
+      "invariants": [
+        {
+          "id": "INV-01",
+          "name": "Equity & P&L Conservation",
+          "description": "Ending equity matches mark-to-market balances (quote + base * markPrice) and net-of-fee starting equity + realized + unrealized P&L without double-counting fees.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 3151,
+          "failures": 0
+        },
+        {
+          "id": "INV-02",
+          "name": "Non-Negative & Finite Balances",
+          "description": "Quote cash, base inventory, equity, average cost, and drawdown remain strictly finite (no NaN/Infinity) and non-negative across every tick.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 3151,
+          "failures": 0
+        },
+        {
+          "id": "INV-03",
+          "name": "Maker/Taker Fee Ledger Parity",
+          "description": "Fees and slippage are non-negative, strictly tracked whenever fills occur under non-zero exchange fee rates, and zero when no fills occur.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 3151,
+          "failures": 0
+        },
+        {
+          "id": "INV-04",
+          "name": "Tick/Lot & Precision Integrity",
+          "description": "Order sizes stay positive and finite across micro-cap ($0.03) altcoins through $100k+ BTC without zero-quantity or NaN fills.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 3151,
+          "failures": 0
+        },
+        {
+          "id": "INV-05",
+          "name": "Budget & Max-Loss Cap Guard",
+          "description": "No synthetic cash creation without sells; configured budget, reserve caps, and max-loss halts are respected cleanly.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 3151,
+          "failures": 0
+        },
+        {
+          "id": "INV-06",
+          "name": "Zero Unrelated Portfolio Bleed",
+          "description": "Total base units sold never exceed the bot's explicit starting crypto plus coins acquired by that bot alone.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 3151,
+          "failures": 0
+        },
+        {
+          "id": "INV-07",
+          "name": "Strict Closed-Candle / Zero Lookahead",
+          "description": "Perturbing future candles after bar t produces bit-identical state up to bar t on indicator and signal strategies.",
+          "status": "pass",
+          "checksExecuted": 421,
+          "tradedChecksExecuted": 83,
+          "failures": 0
+        },
+        {
+          "id": "INV-08",
+          "name": "Restart / Serialization Idempotency",
+          "description": "Mid-run JSON state serialization and reload produces bit-identical ending equity, balances, and fill counts.",
+          "status": "pass",
+          "checksExecuted": 508,
+          "tradedChecksExecuted": 156,
+          "failures": 0
+        }
+      ],
+      "regimeSuitability": {
+        "summaryTag": "ADX-Gated Oversold Reversion",
+        "bestFor": [
+          "Low-trend sideways markets (low ADX) where lower Bollinger Band + oversold RSI stretches snap back.",
+          "Strict closed-candle signal evaluation that prevents intra-bar repainting.",
+          "Pairs with reliable mean reversion toward the middle band or rolling VWAP."
+        ],
+        "avoidWhen": [
+          "Strong breakout or breakdown trends where ADX surges and bands keep walking lower.",
+          "Flash crashes where oversold RSI stays extreme through cascading liquidations.",
+          "Very short noisy timeframes dominated by spread and fee drag."
+        ],
+        "regimeFit": {
+          "bullTrend": "caution",
+          "bearDowntrend": "avoid",
+          "sidewaysChop": "ideal",
+          "highVolWhipsaw": "workable",
+          "flashCrash": "avoid"
+        },
+        "recommendedParamsNote": "Keep ADX max conservative (22–30) so the bot stays flat during strong directional downtrends."
+      },
+      "benchmarks": [
+        {
+          "regime": "bullTrend",
+          "label": "Bull Trend",
+          "runs": 1866,
+          "activeRunPct": 8.6,
+          "medianReturnPct": 0,
+          "medianVsHodlPct": -24.09,
+          "medianMaxDrawdownPct": 0,
+          "medianTotalTrades": 0,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "bearDowntrend",
+          "label": "Bear Downtrend",
+          "runs": 1461,
+          "activeRunPct": 52.2,
+          "medianReturnPct": 0,
+          "medianVsHodlPct": 15.84,
+          "medianMaxDrawdownPct": 0.61,
+          "medianTotalTrades": 1,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "sidewaysChop",
+          "label": "Sideways Chop",
+          "runs": 1400,
+          "activeRunPct": 35,
+          "medianReturnPct": 0,
+          "medianVsHodlPct": -2.58,
+          "medianMaxDrawdownPct": 0,
+          "medianTotalTrades": 0,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "highVolWhipsaw",
+          "label": "High-Vol Whipsaw",
+          "runs": 689,
+          "activeRunPct": 39.3,
+          "medianReturnPct": 0,
+          "medianVsHodlPct": 3.54,
+          "medianMaxDrawdownPct": 0,
+          "medianTotalTrades": 0,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "flashCrash",
+          "label": "Flash Crash",
+          "runs": 4584,
+          "activeRunPct": 32,
+          "medianReturnPct": 0,
+          "medianVsHodlPct": 25.5,
+          "medianMaxDrawdownPct": 0,
+          "medianTotalTrades": 0,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        }
+      ],
+      "complianceNote": "Simulated / Hypothetical Engineering Verification — Forge Hangar is a local-first, non-custodial execution tool, not financial advice. Simulation metrics test software math integrity across historical & stress regimes, do not project future profits, past performance does not guarantee future results, results are not typical, and live spot trading involves substantial risk of loss."
+    },
+    {
+      "id": "trend-breakout",
+      "name": "Donchian + Supertrend",
+      "shortName": "Breakout",
+      "category": "trend-smart",
+      "comingSoon": false,
+      "hqEnabled": true,
+      "artPath": "/bot-packs/forge-mecha/trend-breakout.png",
+      "description": "Enters on prior Donchian channel breakouts confirmed by bullish Supertrend with ATR trailing exits.",
+      "formulaPreview": "Buy on close: C > priorHigh(N) && Supertrend == bull | Exit: priorLow(M) / bear / Peak - m*ATR",
+      "status": "verified",
+      "stage": "release",
+      "runsCompleted": 10000,
+      "runsRequired": 10000,
+      "mathDiscrepancies": 0,
+      "engineVersionHash": "029bc55af6203bd8",
+      "lastRunAt": "2026-12-27T00:05:40.652Z",
+      "targetRelease": "v0.11.0",
+      "bucketCounts": {
+        "core-historical": 2400,
+        "reverse-replay": 1200,
+        "monte-carlo": 5000,
+        "adversarial": 1400
+      },
+      "invariants": [
+        {
+          "id": "INV-01",
+          "name": "Equity & P&L Conservation",
+          "description": "Ending equity matches mark-to-market balances (quote + base * markPrice) and net-of-fee starting equity + realized + unrealized P&L without double-counting fees.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 4725,
+          "failures": 0
+        },
+        {
+          "id": "INV-02",
+          "name": "Non-Negative & Finite Balances",
+          "description": "Quote cash, base inventory, equity, average cost, and drawdown remain strictly finite (no NaN/Infinity) and non-negative across every tick.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 4725,
+          "failures": 0
+        },
+        {
+          "id": "INV-03",
+          "name": "Maker/Taker Fee Ledger Parity",
+          "description": "Fees and slippage are non-negative, strictly tracked whenever fills occur under non-zero exchange fee rates, and zero when no fills occur.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 4725,
+          "failures": 0
+        },
+        {
+          "id": "INV-04",
+          "name": "Tick/Lot & Precision Integrity",
+          "description": "Order sizes stay positive and finite across micro-cap ($0.03) altcoins through $100k+ BTC without zero-quantity or NaN fills.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 4725,
+          "failures": 0
+        },
+        {
+          "id": "INV-05",
+          "name": "Budget & Max-Loss Cap Guard",
+          "description": "No synthetic cash creation without sells; configured budget, reserve caps, and max-loss halts are respected cleanly.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 4725,
+          "failures": 0
+        },
+        {
+          "id": "INV-06",
+          "name": "Zero Unrelated Portfolio Bleed",
+          "description": "Total base units sold never exceed the bot's explicit starting crypto plus coins acquired by that bot alone.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 4725,
+          "failures": 0
+        },
+        {
+          "id": "INV-07",
+          "name": "Strict Closed-Candle / Zero Lookahead",
+          "description": "Perturbing future candles after bar t produces bit-identical state up to bar t on indicator and signal strategies.",
+          "status": "pass",
+          "checksExecuted": 421,
+          "tradedChecksExecuted": 213,
+          "failures": 0
+        },
+        {
+          "id": "INV-08",
+          "name": "Restart / Serialization Idempotency",
+          "description": "Mid-run JSON state serialization and reload produces bit-identical ending equity, balances, and fill counts.",
+          "status": "pass",
+          "checksExecuted": 508,
+          "tradedChecksExecuted": 176,
+          "failures": 0
+        }
+      ],
+      "regimeSuitability": {
+        "summaryTag": "Directional Donchian + Supertrend",
+        "bestFor": [
+          "Post-consolidation directional breakouts confirmed by bullish Supertrend on closed candles.",
+          "Catching multi-day or multi-week momentum expansions with ratcheting ATR trailing exits.",
+          "Avoiding prolonged bear markets by staying flat while Supertrend reads bearish."
+        ],
+        "avoidWhen": [
+          "Tight sideways chop with frequent false breakouts and repeated small stop-outs.",
+          "High-volatility whipsaws that trigger breakout highs then immediately reverse.",
+          "High-fee tiers where frequent false starts erode equity."
+        ],
+        "regimeFit": {
+          "bullTrend": "ideal",
+          "bearDowntrend": "workable",
+          "sidewaysChop": "avoid",
+          "highVolWhipsaw": "avoid",
+          "flashCrash": "workable"
+        },
+        "recommendedParamsNote": "Uses strictly prior completed bars for Donchian channels (zero lookahead); pair with sensible ATR stops."
+      },
+      "benchmarks": [
+        {
+          "regime": "bullTrend",
+          "label": "Bull Trend",
+          "runs": 1850,
+          "activeRunPct": 94.3,
+          "medianReturnPct": 0.84,
+          "medianVsHodlPct": -25.53,
+          "medianMaxDrawdownPct": 4.1,
+          "medianTotalTrades": 2,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "bearDowntrend",
+          "label": "Bear Downtrend",
+          "runs": 1482,
+          "activeRunPct": 16.8,
+          "medianReturnPct": 0,
+          "medianVsHodlPct": 16.99,
+          "medianMaxDrawdownPct": 0,
+          "medianTotalTrades": 0,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "sidewaysChop",
+          "label": "Sideways Chop",
+          "runs": 1441,
+          "activeRunPct": 76.8,
+          "medianReturnPct": 0,
+          "medianVsHodlPct": -3.28,
+          "medianMaxDrawdownPct": 1.69,
+          "medianTotalTrades": 2,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "highVolWhipsaw",
+          "label": "High-Vol Whipsaw",
+          "runs": 699,
+          "activeRunPct": 65.4,
+          "medianReturnPct": 0,
+          "medianVsHodlPct": 2.72,
+          "medianMaxDrawdownPct": 1.8,
+          "medianTotalTrades": 1,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "flashCrash",
+          "label": "Flash Crash",
+          "runs": 4528,
+          "activeRunPct": 25.8,
+          "medianReturnPct": 0,
+          "medianVsHodlPct": 27.69,
+          "medianMaxDrawdownPct": 0,
+          "medianTotalTrades": 0,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        }
+      ],
+      "complianceNote": "Simulated / Hypothetical Engineering Verification — Forge Hangar is a local-first, non-custodial execution tool, not financial advice. Simulation metrics test software math integrity across historical & stress regimes, do not project future profits, past performance does not guarantee future results, results are not typical, and live spot trading involves substantial risk of loss."
+    },
+    {
+      "id": "dca",
+      "name": "Scheduled DCA",
+      "shortName": "DCA",
+      "category": "portfolio-exec",
+      "comingSoon": false,
+      "hqEnabled": true,
+      "artPath": "/bot-packs/forge-mecha/dca.png",
+      "description": "Purchases a fixed USD amount on a repeating timer to spread spot entries over time.",
+      "formulaPreview": "Spend_t = buyAmountUsd every intervalMinutes while quoteBalance covers cost + fee",
+      "status": "verified",
+      "stage": "release",
+      "runsCompleted": 10000,
+      "runsRequired": 10000,
+      "mathDiscrepancies": 0,
+      "engineVersionHash": "f6c15897664e51e3",
+      "lastRunAt": "2026-12-27T00:05:40.652Z",
+      "targetRelease": "v0.11.0",
+      "bucketCounts": {
+        "core-historical": 2400,
+        "reverse-replay": 1200,
+        "monte-carlo": 5000,
+        "adversarial": 1400
+      },
+      "invariants": [
+        {
+          "id": "INV-01",
+          "name": "Equity & P&L Conservation",
+          "description": "Ending equity matches mark-to-market balances (quote + base * markPrice) and net-of-fee starting equity + realized + unrealized P&L without double-counting fees.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-02",
+          "name": "Non-Negative & Finite Balances",
+          "description": "Quote cash, base inventory, equity, average cost, and drawdown remain strictly finite (no NaN/Infinity) and non-negative across every tick.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-03",
+          "name": "Maker/Taker Fee Ledger Parity",
+          "description": "Fees and slippage are non-negative, strictly tracked whenever fills occur under non-zero exchange fee rates, and zero when no fills occur.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-04",
+          "name": "Tick/Lot & Precision Integrity",
+          "description": "Order sizes stay positive and finite across micro-cap ($0.03) altcoins through $100k+ BTC without zero-quantity or NaN fills.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-05",
+          "name": "Budget & Max-Loss Cap Guard",
+          "description": "No synthetic cash creation without sells; configured budget, reserve caps, and max-loss halts are respected cleanly.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-06",
+          "name": "Zero Unrelated Portfolio Bleed",
+          "description": "Total base units sold never exceed the bot's explicit starting crypto plus coins acquired by that bot alone.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-07",
+          "name": "Strict Closed-Candle / Zero Lookahead",
+          "description": "Perturbing future candles after bar t produces bit-identical state up to bar t on indicator and signal strategies.",
+          "status": "pass",
+          "checksExecuted": 421,
+          "tradedChecksExecuted": 421,
+          "failures": 0
+        },
+        {
+          "id": "INV-08",
+          "name": "Restart / Serialization Idempotency",
+          "description": "Mid-run JSON state serialization and reload produces bit-identical ending equity, balances, and fill counts.",
+          "status": "pass",
+          "checksExecuted": 508,
+          "tradedChecksExecuted": 508,
+          "failures": 0
+        }
+      ],
+      "regimeSuitability": {
+        "summaryTag": "Fixed-Schedule Time Accumulation",
+        "bestFor": [
+          "Disciplined fixed-interval spot accumulation without trying to time short-term swings.",
+          "Long-horizon building of core positions across both pullbacks and rallies.",
+          "Simple, predictable cash pacing with low cognitive load."
+        ],
+        "avoidWhen": [
+          "Active short-term profit taking (DCA does not automatically sell rallies on its own).",
+          "Assets you lack long-term conviction to hold through multi-month drawdowns.",
+          "Interval spend larger than your remaining available quote budget."
+        ],
+        "regimeFit": {
+          "bullTrend": "ideal",
+          "bearDowntrend": "caution",
+          "sidewaysChop": "workable",
+          "highVolWhipsaw": "workable",
+          "flashCrash": "caution"
+        },
+        "recommendedParamsNote": "Editable example: match buy amount and interval to your planned time horizon so cash spreads evenly across swings."
+      },
+      "benchmarks": [
+        {
+          "regime": "bullTrend",
+          "label": "Bull Trend",
+          "runs": 1931,
+          "activeRunPct": 100,
+          "medianReturnPct": 18.63,
+          "medianVsHodlPct": -4.33,
+          "medianMaxDrawdownPct": 11.6,
+          "medianTotalTrades": 9,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "bearDowntrend",
+          "label": "Bear Downtrend",
+          "runs": 1457,
+          "activeRunPct": 100,
+          "medianReturnPct": -13.19,
+          "medianVsHodlPct": 4.15,
+          "medianMaxDrawdownPct": 18.69,
+          "medianTotalTrades": 9,
+          "haltRatePct": 2.7,
+          "riskHaltRatePct": 2.7
+        },
+        {
+          "regime": "sidewaysChop",
+          "label": "Sideways Chop",
+          "runs": 1445,
+          "activeRunPct": 100,
+          "medianReturnPct": 1.57,
+          "medianVsHodlPct": -0.54,
+          "medianMaxDrawdownPct": 6.62,
+          "medianTotalTrades": 9,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "highVolWhipsaw",
+          "label": "High-Vol Whipsaw",
+          "runs": 665,
+          "activeRunPct": 100,
+          "medianReturnPct": -1.38,
+          "medianVsHodlPct": 0.54,
+          "medianMaxDrawdownPct": 17.36,
+          "medianTotalTrades": 9,
+          "haltRatePct": 0.9,
+          "riskHaltRatePct": 0.9
+        },
+        {
+          "regime": "flashCrash",
+          "label": "Flash Crash",
+          "runs": 4502,
+          "activeRunPct": 100,
+          "medianReturnPct": -20.1,
+          "medianVsHodlPct": 3.17,
+          "medianMaxDrawdownPct": 32.93,
+          "medianTotalTrades": 9,
+          "haltRatePct": 8.4,
+          "riskHaltRatePct": 8.4
+        }
+      ],
+      "complianceNote": "Simulated / Hypothetical Engineering Verification — Forge Hangar is a local-first, non-custodial execution tool, not financial advice. Simulation metrics test software math integrity across historical & stress regimes, do not project future profits, past performance does not guarantee future results, results are not typical, and live spot trading involves substantial risk of loss."
+    },
+    {
+      "id": "dynamic-dca",
+      "name": "Dynamic RSI / VA DCA",
+      "shortName": "Dynamic DCA",
+      "category": "portfolio-exec",
+      "comingSoon": false,
+      "hqEnabled": true,
+      "artPath": "/bot-packs/forge-mecha/dynamic-dca.png",
+      "description": "Sizes recurring buys via capped RSI multipliers (0.25x–3.0x) or a Value-Averaging target path.",
+      "formulaPreview": "RSI: Spend = B * clamp(1 + a*(50-RSI)/50, min, max) | VA: Spend = clamp(Target - Value, 0, maxBuy)",
+      "status": "verified",
+      "stage": "release",
+      "runsCompleted": 10000,
+      "runsRequired": 10000,
+      "mathDiscrepancies": 0,
+      "engineVersionHash": "782f2496d95a7ea1",
+      "lastRunAt": "2026-12-27T00:05:40.652Z",
+      "targetRelease": "v0.11.0",
+      "bucketCounts": {
+        "core-historical": 2400,
+        "reverse-replay": 1200,
+        "monte-carlo": 5000,
+        "adversarial": 1400
+      },
+      "invariants": [
+        {
+          "id": "INV-01",
+          "name": "Equity & P&L Conservation",
+          "description": "Ending equity matches mark-to-market balances (quote + base * markPrice) and net-of-fee starting equity + realized + unrealized P&L without double-counting fees.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-02",
+          "name": "Non-Negative & Finite Balances",
+          "description": "Quote cash, base inventory, equity, average cost, and drawdown remain strictly finite (no NaN/Infinity) and non-negative across every tick.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-03",
+          "name": "Maker/Taker Fee Ledger Parity",
+          "description": "Fees and slippage are non-negative, strictly tracked whenever fills occur under non-zero exchange fee rates, and zero when no fills occur.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-04",
+          "name": "Tick/Lot & Precision Integrity",
+          "description": "Order sizes stay positive and finite across micro-cap ($0.03) altcoins through $100k+ BTC without zero-quantity or NaN fills.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-05",
+          "name": "Budget & Max-Loss Cap Guard",
+          "description": "No synthetic cash creation without sells; configured budget, reserve caps, and max-loss halts are respected cleanly.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-06",
+          "name": "Zero Unrelated Portfolio Bleed",
+          "description": "Total base units sold never exceed the bot's explicit starting crypto plus coins acquired by that bot alone.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-07",
+          "name": "Strict Closed-Candle / Zero Lookahead",
+          "description": "Perturbing future candles after bar t produces bit-identical state up to bar t on indicator and signal strategies.",
+          "status": "pass",
+          "checksExecuted": 421,
+          "tradedChecksExecuted": 421,
+          "failures": 0
+        },
+        {
+          "id": "INV-08",
+          "name": "Restart / Serialization Idempotency",
+          "description": "Mid-run JSON state serialization and reload produces bit-identical ending equity, balances, and fill counts.",
+          "status": "pass",
+          "checksExecuted": 508,
+          "tradedChecksExecuted": 508,
+          "failures": 0
+        }
+      ],
+      "regimeSuitability": {
+        "summaryTag": "RSI-Weighted / Value-Averaging DCA",
+        "bestFor": [
+          "Accumulators who want larger buys during oversold RSI dips and lighter buys during overheated rallies.",
+          "Value-Averaging schedules targeting a steady portfolio value growth curve.",
+          "Volatile long-term assets with cyclical pullbacks."
+        ],
+        "avoidWhen": [
+          "Sustained multi-month collapses where oversized oversold buys exhaust cash early.",
+          "Short-term scalping where 14-bar RSI responds too slowly.",
+          "Tightly constrained budgets without capped RSI multipliers."
+        ],
+        "regimeFit": {
+          "bullTrend": "ideal",
+          "bearDowntrend": "caution",
+          "sidewaysChop": "ideal",
+          "highVolWhipsaw": "workable",
+          "flashCrash": "caution"
+        },
+        "recommendedParamsNote": "Keep RSI max multiplier capped (e.g. 1.5×–2.0×) to avoid exhausting reserve cash on early dips."
+      },
+      "benchmarks": [
+        {
+          "regime": "bullTrend",
+          "label": "Bull Trend",
+          "runs": 1835,
+          "activeRunPct": 100,
+          "medianReturnPct": 18.97,
+          "medianVsHodlPct": -3.23,
+          "medianMaxDrawdownPct": 11.28,
+          "medianTotalTrades": 10,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "bearDowntrend",
+          "label": "Bear Downtrend",
+          "runs": 1510,
+          "activeRunPct": 100,
+          "medianReturnPct": -14.37,
+          "medianVsHodlPct": 3.23,
+          "medianMaxDrawdownPct": 20.48,
+          "medianTotalTrades": 10,
+          "haltRatePct": 2.1,
+          "riskHaltRatePct": 2.1
+        },
+        {
+          "regime": "sidewaysChop",
+          "label": "Sideways Chop",
+          "runs": 1411,
+          "activeRunPct": 100,
+          "medianReturnPct": 1.88,
+          "medianVsHodlPct": -0.4,
+          "medianMaxDrawdownPct": 6.72,
+          "medianTotalTrades": 10,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "highVolWhipsaw",
+          "label": "High-Vol Whipsaw",
+          "runs": 697,
+          "activeRunPct": 100,
+          "medianReturnPct": -1.09,
+          "medianVsHodlPct": 0.8,
+          "medianMaxDrawdownPct": 18,
+          "medianTotalTrades": 10,
+          "haltRatePct": 1.6,
+          "riskHaltRatePct": 1.6
+        },
+        {
+          "regime": "flashCrash",
+          "label": "Flash Crash",
+          "runs": 4547,
+          "activeRunPct": 100,
+          "medianReturnPct": -21.5,
+          "medianVsHodlPct": 1.4,
+          "medianMaxDrawdownPct": 35.18,
+          "medianTotalTrades": 10,
+          "haltRatePct": 7.7,
+          "riskHaltRatePct": 7.7
+        }
+      ],
+      "complianceNote": "Simulated / Hypothetical Engineering Verification — Forge Hangar is a local-first, non-custodial execution tool, not financial advice. Simulation metrics test software math integrity across historical & stress regimes, do not project future profits, past performance does not guarantee future results, results are not typical, and live spot trading involves substantial risk of loss."
+    },
+    {
+      "id": "rebalance",
+      "name": "Portfolio Rebalance",
+      "shortName": "Rebalance",
+      "category": "portfolio-exec",
+      "comingSoon": false,
+      "hqEnabled": true,
+      "artPath": "/bot-packs/forge-mecha/rebalance.png",
+      "description": "Maintains a target % split between two coins or one coin vs USD (Shannon's Demon) on drift bands.",
+      "formulaPreview": "Rebalance when |weightA - targetPercentA| >= driftPercent (dual-coin sequential sell->buy)",
+      "status": "verified",
+      "stage": "release",
+      "runsCompleted": 10000,
+      "runsRequired": 10000,
+      "mathDiscrepancies": 0,
+      "engineVersionHash": "b6be42aec1cc1b88",
+      "lastRunAt": "2026-12-27T00:05:40.652Z",
+      "targetRelease": "v0.11.0",
+      "bucketCounts": {
+        "core-historical": 2400,
+        "reverse-replay": 1200,
+        "monte-carlo": 5000,
+        "adversarial": 1400
+      },
+      "invariants": [
+        {
+          "id": "INV-01",
+          "name": "Equity & P&L Conservation",
+          "description": "Ending equity matches mark-to-market balances (quote + base * markPrice) and net-of-fee starting equity + realized + unrealized P&L without double-counting fees.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-02",
+          "name": "Non-Negative & Finite Balances",
+          "description": "Quote cash, base inventory, equity, average cost, and drawdown remain strictly finite (no NaN/Infinity) and non-negative across every tick.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-03",
+          "name": "Maker/Taker Fee Ledger Parity",
+          "description": "Fees and slippage are non-negative, strictly tracked whenever fills occur under non-zero exchange fee rates, and zero when no fills occur.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-04",
+          "name": "Tick/Lot & Precision Integrity",
+          "description": "Order sizes stay positive and finite across micro-cap ($0.03) altcoins through $100k+ BTC without zero-quantity or NaN fills.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-05",
+          "name": "Budget & Max-Loss Cap Guard",
+          "description": "No synthetic cash creation without sells; configured budget, reserve caps, and max-loss halts are respected cleanly.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-06",
+          "name": "Zero Unrelated Portfolio Bleed",
+          "description": "Total base units sold never exceed the bot's explicit starting crypto plus coins acquired by that bot alone.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 10000,
+          "failures": 0
+        },
+        {
+          "id": "INV-07",
+          "name": "Strict Closed-Candle / Zero Lookahead",
+          "description": "Perturbing future candles after bar t produces bit-identical state up to bar t on indicator and signal strategies.",
+          "status": "pass",
+          "checksExecuted": 421,
+          "tradedChecksExecuted": 421,
+          "failures": 0
+        },
+        {
+          "id": "INV-08",
+          "name": "Restart / Serialization Idempotency",
+          "description": "Mid-run JSON state serialization and reload produces bit-identical ending equity, balances, and fill counts.",
+          "status": "pass",
+          "checksExecuted": 508,
+          "tradedChecksExecuted": 508,
+          "failures": 0
+        }
+      ],
+      "regimeSuitability": {
+        "summaryTag": "Shannon's Demon & 2-Coin Ratio",
+        "bestFor": [
+          "Maintaining a target Coin/USD (Shannon's Demon) or 2-coin split by trimming rallies and buying dips.",
+          "Volatile, oscillating, mean-reverting markets that repeatedly cross your drift threshold.",
+          "Long-term portfolio discipline with automatic variance harvesting."
+        ],
+        "avoidWhen": [
+          "Strong one-way bull runs where trimming winners lags pure 100% HODL.",
+          "Severe single-asset collapses where rebalancing continuously shifts USD into a failing coin.",
+          "Ultra-tight drift thresholds (< 1.5%) that churn fees on minor noise."
+        ],
+        "regimeFit": {
+          "bullTrend": "workable",
+          "bearDowntrend": "caution",
+          "sidewaysChop": "ideal",
+          "highVolWhipsaw": "ideal",
+          "flashCrash": "caution"
+        },
+        "recommendedParamsNote": "Keep drift band >= 3%–5% so each rebalance clears maker/taker fees with meaningful volatility harvest."
+      },
+      "benchmarks": [
+        {
+          "regime": "bullTrend",
+          "label": "Bull Trend",
+          "runs": 1870,
+          "activeRunPct": 100,
+          "medianReturnPct": 12.26,
+          "medianVsHodlPct": -9.72,
+          "medianMaxDrawdownPct": 7.93,
+          "medianTotalTrades": 2,
+          "haltRatePct": 0.3,
+          "riskHaltRatePct": 0.3
+        },
+        {
+          "regime": "bearDowntrend",
+          "label": "Bear Downtrend",
+          "runs": 1428,
+          "activeRunPct": 100,
+          "medianReturnPct": -9.01,
+          "medianVsHodlPct": 7.65,
+          "medianMaxDrawdownPct": 13.28,
+          "medianTotalTrades": 2,
+          "haltRatePct": 0.9,
+          "riskHaltRatePct": 0.9
+        },
+        {
+          "regime": "sidewaysChop",
+          "label": "Sideways Chop",
+          "runs": 1510,
+          "activeRunPct": 100,
+          "medianReturnPct": 1.04,
+          "medianVsHodlPct": -0.62,
+          "medianMaxDrawdownPct": 5.63,
+          "medianTotalTrades": 1,
+          "haltRatePct": 0.1,
+          "riskHaltRatePct": 0.1
+        },
+        {
+          "regime": "highVolWhipsaw",
+          "label": "High-Vol Whipsaw",
+          "runs": 715,
+          "activeRunPct": 100,
+          "medianReturnPct": -1.98,
+          "medianVsHodlPct": 1.32,
+          "medianMaxDrawdownPct": 11.48,
+          "medianTotalTrades": 2,
+          "haltRatePct": 0.6,
+          "riskHaltRatePct": 0.6
+        },
+        {
+          "regime": "flashCrash",
+          "label": "Flash Crash",
+          "runs": 4477,
+          "activeRunPct": 100,
+          "medianReturnPct": -12.47,
+          "medianVsHodlPct": 9.5,
+          "medianMaxDrawdownPct": 22.79,
+          "medianTotalTrades": 5,
+          "haltRatePct": 5.9,
+          "riskHaltRatePct": 5.9
+        }
+      ],
+      "complianceNote": "Simulated / Hypothetical Engineering Verification — Forge Hangar is a local-first, non-custodial execution tool, not financial advice. Simulation metrics test software math integrity across historical & stress regimes, do not project future profits, past performance does not guarantee future results, results are not typical, and live spot trading involves substantial risk of loss."
+    },
+    {
+      "id": "twap",
+      "name": "TWAP Stealth Slicer",
+      "shortName": "TWAP Slicer",
+      "category": "portfolio-exec",
+      "comingSoon": false,
+      "hqEnabled": true,
+      "artPath": "/bot-packs/forge-mecha/twap.png",
+      "description": "Splits a buy or sell order into timed slices with optional timing jitter and limit price caps.",
+      "formulaPreview": "sliceSize = totalAmount / sliceCount | due_k = t_0 + k * interval * (1 +/- jitter%)",
+      "status": "verified",
+      "stage": "release",
+      "runsCompleted": 10000,
+      "runsRequired": 10000,
+      "mathDiscrepancies": 0,
+      "engineVersionHash": "a7410c7c11e13cb5",
+      "lastRunAt": "2026-12-27T00:05:40.652Z",
+      "targetRelease": "v0.11.0",
+      "bucketCounts": {
+        "core-historical": 2400,
+        "reverse-replay": 1200,
+        "monte-carlo": 5000,
+        "adversarial": 1400
+      },
+      "invariants": [
+        {
+          "id": "INV-01",
+          "name": "Equity & P&L Conservation",
+          "description": "Ending equity matches mark-to-market balances (quote + base * markPrice) and net-of-fee starting equity + realized + unrealized P&L without double-counting fees.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 8832,
+          "failures": 0
+        },
+        {
+          "id": "INV-02",
+          "name": "Non-Negative & Finite Balances",
+          "description": "Quote cash, base inventory, equity, average cost, and drawdown remain strictly finite (no NaN/Infinity) and non-negative across every tick.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 8832,
+          "failures": 0
+        },
+        {
+          "id": "INV-03",
+          "name": "Maker/Taker Fee Ledger Parity",
+          "description": "Fees and slippage are non-negative, strictly tracked whenever fills occur under non-zero exchange fee rates, and zero when no fills occur.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 8832,
+          "failures": 0
+        },
+        {
+          "id": "INV-04",
+          "name": "Tick/Lot & Precision Integrity",
+          "description": "Order sizes stay positive and finite across micro-cap ($0.03) altcoins through $100k+ BTC without zero-quantity or NaN fills.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 8832,
+          "failures": 0
+        },
+        {
+          "id": "INV-05",
+          "name": "Budget & Max-Loss Cap Guard",
+          "description": "No synthetic cash creation without sells; configured budget, reserve caps, and max-loss halts are respected cleanly.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 8832,
+          "failures": 0
+        },
+        {
+          "id": "INV-06",
+          "name": "Zero Unrelated Portfolio Bleed",
+          "description": "Total base units sold never exceed the bot's explicit starting crypto plus coins acquired by that bot alone.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 8832,
+          "failures": 0
+        },
+        {
+          "id": "INV-07",
+          "name": "Strict Closed-Candle / Zero Lookahead",
+          "description": "Perturbing future candles after bar t produces bit-identical state up to bar t on indicator and signal strategies.",
+          "status": "pass",
+          "checksExecuted": 421,
+          "tradedChecksExecuted": 321,
+          "failures": 0
+        },
+        {
+          "id": "INV-08",
+          "name": "Restart / Serialization Idempotency",
+          "description": "Mid-run JSON state serialization and reload produces bit-identical ending equity, balances, and fill counts.",
+          "status": "pass",
+          "checksExecuted": 508,
+          "tradedChecksExecuted": 387,
+          "failures": 0
+        }
+      ],
+      "regimeSuitability": {
+        "summaryTag": "Timed Low-Impact Execution Slicer",
+        "bestFor": [
+          "Splitting a larger spot buy or sell into evenly spaced timed slices to reduce order-book impact.",
+          "Disciplined entry or exit over minutes or hours with optional timing jitter and price caps.",
+          "Thinner pairs where a single market order would suffer excessive slippage."
+        ],
+        "avoidWhen": [
+          "Autonomous profit-seeking trading (TWAP is an execution slicer, not a directional strategy).",
+          "Fast breakouts where waiting across slices moves fill prices above a strict limit cap.",
+          "Tiny total budgets where individual slices drop below exchange minimum order size."
+        ],
+        "regimeFit": {
+          "bullTrend": "workable",
+          "bearDowntrend": "workable",
+          "sidewaysChop": "ideal",
+          "highVolWhipsaw": "workable",
+          "flashCrash": "caution"
+        },
+        "recommendedParamsNote": "Verify `totalAmount / sliceCount` exceeds your exchange's minimum order notional before starting."
+      },
+      "benchmarks": [
+        {
+          "regime": "bullTrend",
+          "label": "Bull Trend",
+          "runs": 1882,
+          "activeRunPct": 97.4,
+          "medianReturnPct": 19.33,
+          "medianVsHodlPct": -5.72,
+          "medianMaxDrawdownPct": 10.5,
+          "medianTotalTrades": 9,
+          "haltRatePct": 97.4,
+          "riskHaltRatePct": 97.4
+        },
+        {
+          "regime": "bearDowntrend",
+          "label": "Bear Downtrend",
+          "runs": 1503,
+          "activeRunPct": 92.3,
+          "medianReturnPct": -13.25,
+          "medianVsHodlPct": 3.99,
+          "medianMaxDrawdownPct": 19.24,
+          "medianTotalTrades": 8,
+          "haltRatePct": 92.3,
+          "riskHaltRatePct": 92.3
+        },
+        {
+          "regime": "sidewaysChop",
+          "label": "Sideways Chop",
+          "runs": 1354,
+          "activeRunPct": 98.7,
+          "medianReturnPct": 1.86,
+          "medianVsHodlPct": -0.5,
+          "medianMaxDrawdownPct": 7.57,
+          "medianTotalTrades": 8,
+          "haltRatePct": 98.7,
+          "riskHaltRatePct": 98.7
+        },
+        {
+          "regime": "highVolWhipsaw",
+          "label": "High-Vol Whipsaw",
+          "runs": 731,
+          "activeRunPct": 91,
+          "medianReturnPct": -2.7,
+          "medianVsHodlPct": 0.67,
+          "medianMaxDrawdownPct": 15.98,
+          "medianTotalTrades": 8,
+          "haltRatePct": 91,
+          "riskHaltRatePct": 91
+        },
+        {
+          "regime": "flashCrash",
+          "label": "Flash Crash",
+          "runs": 4530,
+          "activeRunPct": 79.6,
+          "medianReturnPct": -16.34,
+          "medianVsHodlPct": 6.36,
+          "medianMaxDrawdownPct": 30,
+          "medianTotalTrades": 8,
+          "haltRatePct": 79.6,
+          "riskHaltRatePct": 79.6
+        }
+      ],
+      "complianceNote": "Simulated / Hypothetical Engineering Verification — Forge Hangar is a local-first, non-custodial execution tool, not financial advice. Simulation metrics test software math integrity across historical & stress regimes, do not project future profits, past performance does not guarantee future results, results are not typical, and live spot trading involves substantial risk of loss."
+    },
+    {
+      "id": "multi-asset-basket-rebalance",
+      "name": "Multi-Coin Index Basket",
+      "shortName": "Index Basket",
+      "category": "portfolio-exec",
+      "comingSoon": false,
+      "hqEnabled": true,
+      "artPath": "/bot-packs/forge-mecha/multi-asset-basket-rebalance.png",
+      "description": "Rebalances 3–12 user-selected spot coins (+ optional USD sleeve) with fee-exact settlement & death-spiral freeze.",
+      "formulaPreview": "g(lambda) = Q + sum_i[(v_i - lambda*w_i)*(1 +/- f)] - lambda*w_usd = 0 | Freeze: P_i <= max(floor_i, anchor_i*(1 - drop%))",
+      "status": "verified",
+      "stage": "release",
+      "runsCompleted": 10000,
+      "runsRequired": 10000,
+      "mathDiscrepancies": 0,
+      "engineVersionHash": "2b198d6c0294096c",
+      "lastRunAt": "2026-12-27T00:05:40.652Z",
+      "targetRelease": "v0.11.0",
+      "bucketCounts": {
+        "core-historical": 2400,
+        "reverse-replay": 1200,
+        "monte-carlo": 5000,
+        "adversarial": 1400
+      },
+      "invariants": [
+        {
+          "id": "INV-01",
+          "name": "Equity & P&L Conservation",
+          "description": "Ending equity matches mark-to-market balances (quote + base * markPrice) and net-of-fee starting equity + realized + unrealized P&L without double-counting fees.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 9928,
+          "failures": 0
+        },
+        {
+          "id": "INV-02",
+          "name": "Non-Negative & Finite Balances",
+          "description": "Quote cash, base inventory, equity, average cost, and drawdown remain strictly finite (no NaN/Infinity) and non-negative across every tick.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 9928,
+          "failures": 0
+        },
+        {
+          "id": "INV-03",
+          "name": "Maker/Taker Fee Ledger Parity",
+          "description": "Fees and slippage are non-negative, strictly tracked whenever fills occur under non-zero exchange fee rates, and zero when no fills occur.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 9928,
+          "failures": 0
+        },
+        {
+          "id": "INV-04",
+          "name": "Tick/Lot & Precision Integrity",
+          "description": "Order sizes stay positive and finite across micro-cap ($0.03) altcoins through $100k+ BTC without zero-quantity or NaN fills.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 9928,
+          "failures": 0
+        },
+        {
+          "id": "INV-05",
+          "name": "Budget & Max-Loss Cap Guard",
+          "description": "No synthetic cash creation without sells; configured budget, reserve caps, and max-loss halts are respected cleanly.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 9928,
+          "failures": 0
+        },
+        {
+          "id": "INV-06",
+          "name": "Zero Unrelated Portfolio Bleed",
+          "description": "Total base units sold never exceed the bot's explicit starting crypto plus coins acquired by that bot alone.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 9928,
+          "failures": 0
+        },
+        {
+          "id": "INV-07",
+          "name": "Strict Closed-Candle / Zero Lookahead",
+          "description": "Perturbing future candles after bar t produces bit-identical state up to bar t on indicator and signal strategies.",
+          "status": "pass",
+          "checksExecuted": 421,
+          "tradedChecksExecuted": 416,
+          "failures": 0
+        },
+        {
+          "id": "INV-08",
+          "name": "Restart / Serialization Idempotency",
+          "description": "Mid-run JSON state serialization and reload produces bit-identical ending equity, balances, and fill counts.",
+          "status": "pass",
+          "checksExecuted": 508,
+          "tradedChecksExecuted": 507,
+          "failures": 0
+        }
+      ],
+      "regimeSuitability": {
+        "summaryTag": "Multi-Asset Portfolio Drift",
+        "bestFor": [
+          "Spot holders maintaining 3–12 liquid assets (+ optional USD sleeve) who want disciplined buy-low / sell-high weight rebalancing.",
+          "Rotational or high-volatility whipsaw markets where relative dispersion offsets spot maker/taker fees.",
+          "Crash-resilient index setups using per-asset minPriceFloor / drop-from-peak freeze guards and N-asset staged max-loss limits."
+        ],
+        "avoidWhen": [
+          "Single-coin death spirals (-85%+) run without a min-price floor or drop-from-anchor freeze guard (rebalancing drains healthy coins into a failing asset).",
+          "Tiny budgets ($50–$150 across 8–12 coins) or ultra-tight drift bands (< 1.5%) where lot minimums block legs or fees outpace rebalance gains.",
+          "Prolonged broad bear markets with 0% USD sleeve and max-loss disabled, where spot basket exposure draws down alongside the market."
+        ],
+        "regimeFit": {
+          "bullTrend": "workable",
+          "bearDowntrend": "caution",
+          "sidewaysChop": "ideal",
+          "highVolWhipsaw": "ideal",
+          "flashCrash": "caution"
+        },
+        "recommendedParamsNote": "Editable starting guideline: drift >= 3%–5%, enable per-asset death-spiral freeze (manual-sticky + redistribute-healthy), and size budget so each asset easily clears exchange order minimums. Paper soak active in v0.13.0."
+      },
+      "benchmarks": [
+        {
+          "regime": "bullTrend",
+          "label": "Bull Trend",
+          "runs": 1821,
+          "activeRunPct": 99.4,
+          "medianReturnPct": 20.12,
+          "medianVsHodlPct": -0.13,
+          "medianMaxDrawdownPct": 9.12,
+          "medianTotalTrades": 19,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "bearDowntrend",
+          "label": "Bear Downtrend",
+          "runs": 1405,
+          "activeRunPct": 99.5,
+          "medianReturnPct": -14.88,
+          "medianVsHodlPct": -0.12,
+          "medianMaxDrawdownPct": 20.25,
+          "medianTotalTrades": 17,
+          "haltRatePct": 11.3,
+          "riskHaltRatePct": 11.3
+        },
+        {
+          "regime": "sidewaysChop",
+          "label": "Sideways Chop",
+          "runs": 1152,
+          "activeRunPct": 98.8,
+          "medianReturnPct": 1.38,
+          "medianVsHodlPct": -0.14,
+          "medianMaxDrawdownPct": 8.08,
+          "medianTotalTrades": 12,
+          "haltRatePct": 0,
+          "riskHaltRatePct": 0
+        },
+        {
+          "regime": "highVolWhipsaw",
+          "label": "High-Vol Whipsaw",
+          "runs": 1074,
+          "activeRunPct": 99.3,
+          "medianReturnPct": -0.54,
+          "medianVsHodlPct": -0.02,
+          "medianMaxDrawdownPct": 14.84,
+          "medianTotalTrades": 16,
+          "haltRatePct": 0.7,
+          "riskHaltRatePct": 0.7
+        },
+        {
+          "regime": "flashCrash",
+          "label": "Flash Crash",
+          "runs": 4548,
+          "activeRunPct": 99.3,
+          "medianReturnPct": -24.45,
+          "medianVsHodlPct": 0.41,
+          "medianMaxDrawdownPct": 32.87,
+          "medianTotalTrades": 30,
+          "haltRatePct": 24.2,
+          "riskHaltRatePct": 24.2
+        }
+      ],
+      "complianceNote": "Simulated / Hypothetical Engineering Verification — Forge Hangar is a local-first, non-custodial execution tool, not financial advice. Simulation metrics test software math integrity across historical & stress regimes, do not project future profits, past performance does not guarantee future results, results are not typical, and live spot trading involves substantial risk of loss."
+    },
+    {
+      "id": "vwap-slicer",
+      "name": "VWAP Execution Slicer",
+      "shortName": "VWAP Slicer",
+      "category": "portfolio-exec",
+      "comingSoon": true,
+      "hqEnabled": false,
+      "artPath": "/bot-packs/forge-mecha/vwap-slicer.png",
+      "description": "Splits user-configured spot buys or sells across volume-weighted time buckets with dual limit/VWAP price caps, closed-bar participation ceilings, partial-fill carry-forward, and isolated staged max-loss protection for bona-fide market-impact reduction.",
+      "formulaPreview": "S_k = min(S_raw(w_k), S_hard, V_{t-1}*p_part) | Guard: P_buy <= min(cap, VWAP*(1+d%)) & spread <= maxSpread",
+      "status": "verified",
+      "stage": "beta",
+      "runsCompleted": 10000,
+      "runsRequired": 10000,
+      "mathDiscrepancies": 0,
+      "engineVersionHash": "9c7b68a2974ed44a",
+      "lastRunAt": "2026-12-27T00:05:40.652Z",
+      "targetRelease": "v0.13.1",
+      "bucketCounts": {
+        "core-historical": 2400,
+        "reverse-replay": 1200,
+        "monte-carlo": 5000,
+        "adversarial": 1400
+      },
+      "invariants": [
+        {
+          "id": "INV-01",
+          "name": "Equity & P&L Conservation",
+          "description": "Ending equity matches mark-to-market balances (quote + base * markPrice) and net-of-fee starting equity + realized + unrealized P&L without double-counting fees.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 9645,
+          "failures": 0
+        },
+        {
+          "id": "INV-02",
+          "name": "Non-Negative & Finite Balances",
+          "description": "Quote cash, base inventory, equity, average cost, and drawdown remain strictly finite (no NaN/Infinity) and non-negative across every tick.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 9645,
+          "failures": 0
+        },
+        {
+          "id": "INV-03",
+          "name": "Maker/Taker Fee Ledger Parity",
+          "description": "Fees and slippage are non-negative, strictly tracked whenever fills occur under non-zero exchange fee rates, and zero when no fills occur.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 9645,
+          "failures": 0
+        },
+        {
+          "id": "INV-04",
+          "name": "Tick/Lot & Precision Integrity",
+          "description": "Order sizes stay positive and finite across micro-cap ($0.03) altcoins through $100k+ BTC without zero-quantity or NaN fills.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 9645,
+          "failures": 0
+        },
+        {
+          "id": "INV-05",
+          "name": "Budget & Max-Loss Cap Guard",
+          "description": "No synthetic cash creation without sells; configured budget, reserve caps, and max-loss halts are respected cleanly.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 9645,
+          "failures": 0
+        },
+        {
+          "id": "INV-06",
+          "name": "Zero Unrelated Portfolio Bleed",
+          "description": "Total base units sold never exceed the bot's explicit starting crypto plus coins acquired by that bot alone.",
+          "status": "pass",
+          "checksExecuted": 10000,
+          "tradedChecksExecuted": 9645,
+          "failures": 0
+        },
+        {
+          "id": "INV-07",
+          "name": "Strict Closed-Candle / Zero Lookahead",
+          "description": "Perturbing future candles after bar t produces bit-identical state up to bar t on indicator and signal strategies.",
+          "status": "pass",
+          "checksExecuted": 423,
+          "tradedChecksExecuted": 406,
+          "failures": 0
+        },
+        {
+          "id": "INV-08",
+          "name": "Restart / Serialization Idempotency",
+          "description": "Mid-run JSON state serialization and reload produces bit-identical ending equity, balances, and fill counts.",
+          "status": "pass",
+          "checksExecuted": 504,
+          "tradedChecksExecuted": 485,
+          "failures": 0
+        }
+      ],
+      "regimeSuitability": {
+        "summaryTag": "Volume-Weighted Execution",
+        "bestFor": [
+          "Executing larger spot buys or sells across uneven intraday liquidity using volume-profile weighting and predictable-interval slippage control.",
+          "Sideways or choppy sessions where post-only maker pricing plus a rolling closed-candle VWAP collar reduces order-book impact.",
+          "Risk-bounded entries or exits combining hard slice ceilings, spread/stale-quote fail-closed guards, and isolated staged max-loss liquidation."
+        ],
+        "avoidWhen": [
+          "Runaway directional breakouts (slicing lags upfront lump-sum HODL during vertical rallies and leaves partial remainders unfilled if price breaks past limitPriceCap).",
+          "Autonomous profit-seeking trading (VWAP Slicer is purely a non-custodial execution tool, not a directional signal strategy).",
+          "Illiquid thin-book pairs with recurring zero-volume gaps, wide spread spikes, or tiny budgets where budget / bucketCount falls below exchange orderMin/costMin."
+        ],
+        "regimeFit": {
+          "bullTrend": "workable",
+          "bearDowntrend": "workable",
+          "sidewaysChop": "ideal",
+          "highVolWhipsaw": "workable",
+          "flashCrash": "caution"
+        },
+        "recommendedParamsNote": "10,000-run math verified (0 discrepancies; awaiting HQ UI wiring). Editable starting guideline: cap maxSlicePercentOfTotal <= 20%–30%, enable closed-bar maxParticipationPercent + dual limit/VWAP collar, and size budget so each bucket clears exchange orderMin."
+      },
+      "benchmarks": [
+        {
+          "regime": "bullTrend",
+          "label": "Bull Trend",
+          "runs": 2449,
+          "activeRunPct": 93.3,
+          "medianReturnPct": 7.52,
+          "medianVsHodlPct": -14.96,
+          "medianMaxDrawdownPct": 6.17,
+          "medianTotalTrades": 9,
+          "haltRatePct": 95.5,
+          "riskHaltRatePct": 26.1
+        },
+        {
+          "regime": "bearDowntrend",
+          "label": "Bear Downtrend",
+          "runs": 1380,
+          "activeRunPct": 98.4,
+          "medianReturnPct": -10.99,
+          "medianVsHodlPct": 8.3,
+          "medianMaxDrawdownPct": 15.04,
+          "medianTotalTrades": 10,
+          "haltRatePct": 97.9,
+          "riskHaltRatePct": 20.5
+        },
+        {
+          "regime": "sidewaysChop",
+          "label": "Sideways Chop",
+          "runs": 982,
+          "activeRunPct": 98.5,
+          "medianReturnPct": 0.89,
+          "medianVsHodlPct": -2.09,
+          "medianMaxDrawdownPct": 4.47,
+          "medianTotalTrades": 11,
+          "haltRatePct": 99.3,
+          "riskHaltRatePct": 11.3
+        },
+        {
+          "regime": "highVolWhipsaw",
+          "label": "High-Vol Whipsaw",
+          "runs": 721,
+          "activeRunPct": 97.6,
+          "medianReturnPct": -1.12,
+          "medianVsHodlPct": 1.51,
+          "medianMaxDrawdownPct": 11.68,
+          "medianTotalTrades": 10,
+          "haltRatePct": 99,
+          "riskHaltRatePct": 23
+        },
+        {
+          "regime": "flashCrash",
+          "label": "Flash Crash",
+          "runs": 4468,
+          "activeRunPct": 96.9,
+          "medianReturnPct": -12.53,
+          "medianVsHodlPct": 10.96,
+          "medianMaxDrawdownPct": 23.86,
+          "medianTotalTrades": 8,
+          "haltRatePct": 97.4,
+          "riskHaltRatePct": 42.6
+        }
+      ],
+      "complianceNote": "Simulated / Hypothetical Engineering Verification — Forge Hangar is a local-first, non-custodial execution tool, not financial advice. Simulation metrics test software math integrity across historical & stress regimes, do not project future profits, past performance does not guarantee future results, results are not typical, and live spot trading involves substantial risk of loss."
+    },
+    {
+      "id": "volatility-target-allocator",
+      "name": "Volatility-Targeted Allocator",
+      "shortName": "Vol Allocator",
+      "category": "portfolio-exec",
+      "comingSoon": true,
+      "hqEnabled": false,
+      "artPath": "/bot-packs/forge-mecha/coming-soon/volatility-target-allocator.png",
+      "description": "Scales spot coin vs. USD exposure inversely with realized ATR/volatility to target steady risk (100% local-first).",
+      "formulaPreview": "w_coin = clamp(sigma_target / sigma_realized(N), w_min, w_max) | Rebalance on closed bar",
+      "status": "queued",
+      "stage": "alpha",
+      "runsCompleted": 0,
+      "runsRequired": 10000,
+      "mathDiscrepancies": 0,
+      "engineVersionHash": "unbuilt-queued",
+      "lastRunAt": null,
+      "targetRelease": "v0.13.0",
+      "bucketCounts": {
+        "core-historical": 0,
+        "reverse-replay": 0,
+        "monte-carlo": 0,
+        "adversarial": 0
+      },
+      "invariants": [
+        {
+          "id": "INV-01",
+          "name": "Equity & P&L Conservation",
+          "description": "Ending equity matches mark-to-market balances (quote + base * markPrice) and net-of-fee starting equity + realized + unrealized P&L without double-counting fees.",
+          "status": "pending",
+          "checksExecuted": 0,
+          "failures": 0
+        },
+        {
+          "id": "INV-02",
+          "name": "Non-Negative & Finite Balances",
+          "description": "Quote cash, base inventory, equity, average cost, and drawdown remain strictly finite (no NaN/Infinity) and non-negative across every tick.",
+          "status": "pending",
+          "checksExecuted": 0,
+          "failures": 0
+        },
+        {
+          "id": "INV-03",
+          "name": "Maker/Taker Fee Ledger Parity",
+          "description": "Fees and slippage are non-negative, strictly tracked whenever fills occur under non-zero exchange fee rates, and zero when no fills occur.",
+          "status": "pending",
+          "checksExecuted": 0,
+          "failures": 0
+        },
+        {
+          "id": "INV-04",
+          "name": "Tick/Lot & Precision Integrity",
+          "description": "Order sizes stay positive and finite across micro-cap ($0.03) altcoins through $100k+ BTC without zero-quantity or NaN fills.",
+          "status": "pending",
+          "checksExecuted": 0,
+          "failures": 0
+        },
+        {
+          "id": "INV-05",
+          "name": "Budget & Max-Loss Cap Guard",
+          "description": "No synthetic cash creation without sells; configured budget, reserve caps, and max-loss halts are respected cleanly.",
+          "status": "pending",
+          "checksExecuted": 0,
+          "failures": 0
+        },
+        {
+          "id": "INV-06",
+          "name": "Zero Unrelated Portfolio Bleed",
+          "description": "Total base units sold never exceed the bot's explicit starting crypto plus coins acquired by that bot alone.",
+          "status": "pending",
+          "checksExecuted": 0,
+          "failures": 0
+        },
+        {
+          "id": "INV-07",
+          "name": "Strict Closed-Candle / Zero Lookahead",
+          "description": "Perturbing future candles after bar t produces bit-identical state up to bar t on indicator and signal strategies.",
+          "status": "pending",
+          "checksExecuted": 0,
+          "failures": 0
+        },
+        {
+          "id": "INV-08",
+          "name": "Restart / Serialization Idempotency",
+          "description": "Mid-run JSON state serialization and reload produces bit-identical ending equity, balances, and fill counts.",
+          "status": "pending",
+          "checksExecuted": 0,
+          "failures": 0
+        }
+      ],
+      "regimeSuitability": {
+        "summaryTag": "Risk-Parity Vol Scaling",
+        "bestFor": [
+          "Automatically trimming spot exposure when realized volatility spikes during market turbulence.",
+          "Scaling back into calm trending expansions without binary all-in / all-out whipsaws.",
+          "100% local-first execution with zero external webhooks or inbound ports."
+        ],
+        "avoidWhen": [
+          "Instant single-bar flash crashes faster than the realized-volatility lookback window.",
+          "Ultra-low-fee-free assumptions if rebalance deadband is set too tight.",
+          "Traders wanting constant 100% directional beta during volatile blow-off tops."
+        ],
+        "regimeFit": {
+          "bullTrend": "ideal",
+          "bearDowntrend": "workable",
+          "sidewaysChop": "workable",
+          "highVolWhipsaw": "workable",
+          "flashCrash": "caution"
+        },
+        "recommendedParamsNote": "Editable example (queued): M3 engine build & 10,000-run volatility-scaling invariant verification before HQ unlock."
+      },
+      "benchmarks": [],
+      "complianceNote": "Simulated / Hypothetical Engineering Verification — Forge Hangar is a local-first, non-custodial execution tool, not financial advice. Simulation metrics test software math integrity across historical & stress regimes, do not project future profits, past performance does not guarantee future results, results are not typical, and live spot trading involves substantial risk of loss."
+    },
+    {
+      "id": "support-zone-ladder",
+      "name": "Chart Support Ladder",
+      "shortName": "Support Ladder",
+      "category": "dip-dca",
+      "comingSoon": true,
+      "hqEnabled": false,
+      "artPath": "/bot-packs/forge-mecha/coming-soon/support-zone-ladder.png",
+      "description": "Places hard-capped spot limit bids across user-picked chart support zones with unified blended TP and hard stop.",
+      "formulaPreview": "Orders placed strictly at user price levels P_1..P_k | sum(Budget_i) <= HardCapUsd",
+      "status": "queued",
+      "stage": "alpha",
+      "runsCompleted": 0,
+      "runsRequired": 10000,
+      "mathDiscrepancies": 0,
+      "engineVersionHash": "unbuilt-queued",
+      "lastRunAt": null,
+      "targetRelease": "v0.13.0",
+      "bucketCounts": {
+        "core-historical": 0,
+        "reverse-replay": 0,
+        "monte-carlo": 0,
+        "adversarial": 0
+      },
+      "invariants": [
+        {
+          "id": "INV-01",
+          "name": "Equity & P&L Conservation",
+          "description": "Ending equity matches mark-to-market balances (quote + base * markPrice) and net-of-fee starting equity + realized + unrealized P&L without double-counting fees.",
+          "status": "pending",
+          "checksExecuted": 0,
+          "failures": 0
+        },
+        {
+          "id": "INV-02",
+          "name": "Non-Negative & Finite Balances",
+          "description": "Quote cash, base inventory, equity, average cost, and drawdown remain strictly finite (no NaN/Infinity) and non-negative across every tick.",
+          "status": "pending",
+          "checksExecuted": 0,
+          "failures": 0
+        },
+        {
+          "id": "INV-03",
+          "name": "Maker/Taker Fee Ledger Parity",
+          "description": "Fees and slippage are non-negative, strictly tracked whenever fills occur under non-zero exchange fee rates, and zero when no fills occur.",
+          "status": "pending",
+          "checksExecuted": 0,
+          "failures": 0
+        },
+        {
+          "id": "INV-04",
+          "name": "Tick/Lot & Precision Integrity",
+          "description": "Order sizes stay positive and finite across micro-cap ($0.03) altcoins through $100k+ BTC without zero-quantity or NaN fills.",
+          "status": "pending",
+          "checksExecuted": 0,
+          "failures": 0
+        },
+        {
+          "id": "INV-05",
+          "name": "Budget & Max-Loss Cap Guard",
+          "description": "No synthetic cash creation without sells; configured budget, reserve caps, and max-loss halts are respected cleanly.",
+          "status": "pending",
+          "checksExecuted": 0,
+          "failures": 0
+        },
+        {
+          "id": "INV-06",
+          "name": "Zero Unrelated Portfolio Bleed",
+          "description": "Total base units sold never exceed the bot's explicit starting crypto plus coins acquired by that bot alone.",
+          "status": "pending",
+          "checksExecuted": 0,
+          "failures": 0
+        },
+        {
+          "id": "INV-07",
+          "name": "Strict Closed-Candle / Zero Lookahead",
+          "description": "Perturbing future candles after bar t produces bit-identical state up to bar t on indicator and signal strategies.",
+          "status": "pending",
+          "checksExecuted": 0,
+          "failures": 0
+        },
+        {
+          "id": "INV-08",
+          "name": "Restart / Serialization Idempotency",
+          "description": "Mid-run JSON state serialization and reload produces bit-identical ending equity, balances, and fill counts.",
+          "status": "pending",
+          "checksExecuted": 0,
+          "failures": 0
+        }
+      ],
+      "regimeSuitability": {
+        "summaryTag": "Chart-Level Support Bids",
+        "bestFor": [
+          "Traders who mark specific horizontal support shelves directly on the candlestick chart.",
+          "Hard-capped dip staging where every rung's worst-case cost is locked upfront.",
+          "Range-bottom reversals and liquidity sweep setups."
+        ],
+        "avoidWhen": [
+          "Cascading structural downtrends that slice through every support shelf without stopping.",
+          "Trend breakouts above support where resting lower bids sit completely unfilled.",
+          "Deploying without an explicit invalidation stop below the lowest support level."
+        ],
+        "regimeFit": {
+          "bullTrend": "caution",
+          "bearDowntrend": "avoid",
+          "sidewaysChop": "ideal",
+          "highVolWhipsaw": "ideal",
+          "flashCrash": "caution"
+        },
+        "recommendedParamsNote": "Queued for M3 engine build & 10,000-run ladder cap/precision verification before HQ unlock."
+      },
+      "benchmarks": [],
+      "complianceNote": "Simulated / Hypothetical Engineering Verification — Forge Hangar is a local-first, non-custodial execution tool, not financial advice. Simulation metrics test software math integrity across historical & stress regimes, do not project future profits, past performance does not guarantee future results, results are not typical, and live spot trading involves substantial risk of loss."
+    },
+    {
+      "id": "keltner-pullback-rider",
+      "name": "Keltner / EMA Pullback Rider",
+      "shortName": "Keltner Rider",
+      "category": "trend-smart",
+      "comingSoon": true,
+      "hqEnabled": false,
+      "artPath": "/bot-packs/forge-mecha/coming-soon/keltner-pullback-rider.png",
+      "description": "Enters strictly on closed-candle pullbacks to the EMA/Keltner midline inside confirmed uptrends with ATR exits.",
+      "formulaPreview": "Trend: EMA_fast > EMA_slow | Entry on bar close: L <= KC_mid && C > EMA_slow | Stop: C - k*ATR",
+      "status": "queued",
+      "stage": "alpha",
+      "runsCompleted": 0,
+      "runsRequired": 10000,
+      "mathDiscrepancies": 0,
+      "engineVersionHash": "unbuilt-queued",
+      "lastRunAt": null,
+      "targetRelease": "v0.13.0",
+      "bucketCounts": {
+        "core-historical": 0,
+        "reverse-replay": 0,
+        "monte-carlo": 0,
+        "adversarial": 0
+      },
+      "invariants": [
+        {
+          "id": "INV-01",
+          "name": "Equity & P&L Conservation",
+          "description": "Ending equity matches mark-to-market balances (quote + base * markPrice) and net-of-fee starting equity + realized + unrealized P&L without double-counting fees.",
+          "status": "pending",
+          "checksExecuted": 0,
+          "failures": 0
+        },
+        {
+          "id": "INV-02",
+          "name": "Non-Negative & Finite Balances",
+          "description": "Quote cash, base inventory, equity, average cost, and drawdown remain strictly finite (no NaN/Infinity) and non-negative across every tick.",
+          "status": "pending",
+          "checksExecuted": 0,
+          "failures": 0
+        },
+        {
+          "id": "INV-03",
+          "name": "Maker/Taker Fee Ledger Parity",
+          "description": "Fees and slippage are non-negative, strictly tracked whenever fills occur under non-zero exchange fee rates, and zero when no fills occur.",
+          "status": "pending",
+          "checksExecuted": 0,
+          "failures": 0
+        },
+        {
+          "id": "INV-04",
+          "name": "Tick/Lot & Precision Integrity",
+          "description": "Order sizes stay positive and finite across micro-cap ($0.03) altcoins through $100k+ BTC without zero-quantity or NaN fills.",
+          "status": "pending",
+          "checksExecuted": 0,
+          "failures": 0
+        },
+        {
+          "id": "INV-05",
+          "name": "Budget & Max-Loss Cap Guard",
+          "description": "No synthetic cash creation without sells; configured budget, reserve caps, and max-loss halts are respected cleanly.",
+          "status": "pending",
+          "checksExecuted": 0,
+          "failures": 0
+        },
+        {
+          "id": "INV-06",
+          "name": "Zero Unrelated Portfolio Bleed",
+          "description": "Total base units sold never exceed the bot's explicit starting crypto plus coins acquired by that bot alone.",
+          "status": "pending",
+          "checksExecuted": 0,
+          "failures": 0
+        },
+        {
+          "id": "INV-07",
+          "name": "Strict Closed-Candle / Zero Lookahead",
+          "description": "Perturbing future candles after bar t produces bit-identical state up to bar t on indicator and signal strategies.",
+          "status": "pending",
+          "checksExecuted": 0,
+          "failures": 0
+        },
+        {
+          "id": "INV-08",
+          "name": "Restart / Serialization Idempotency",
+          "description": "Mid-run JSON state serialization and reload produces bit-identical ending equity, balances, and fill counts.",
+          "status": "pending",
+          "checksExecuted": 0,
+          "failures": 0
+        }
+      ],
+      "regimeSuitability": {
+        "summaryTag": "Trend-Pullback Continuation",
+        "bestFor": [
+          "Healthy stair-stepping bull trends that repeatedly pull back to their moving average before continuing.",
+          "Lower chasing risk than raw breakout entries by waiting for mean pullback confirmation.",
+          "Staying flat on closed-candle regime filters during extended downtrends."
+        ],
+        "avoidWhen": [
+          "Flat sideways chop where EMA cross filters whipsaw back and forth.",
+          "Parabolic vertical rallies that never pull back to the Keltner midline.",
+          "Abrupt trend reversals where the first pullback breaks straight through the EMA."
+        ],
+        "regimeFit": {
+          "bullTrend": "ideal",
+          "bearDowntrend": "workable",
+          "sidewaysChop": "avoid",
+          "highVolWhipsaw": "caution",
+          "flashCrash": "workable"
+        },
+        "recommendedParamsNote": "Queued for M3 engine build & 10,000-run closed-candle zero-lookahead verification before HQ unlock."
+      },
+      "benchmarks": [],
+      "complianceNote": "Simulated / Hypothetical Engineering Verification — Forge Hangar is a local-first, non-custodial execution tool, not financial advice. Simulation metrics test software math integrity across historical & stress regimes, do not project future profits, past performance does not guarantee future results, results are not typical, and live spot trading involves substantial risk of loss."
+    }
+  ]
+}

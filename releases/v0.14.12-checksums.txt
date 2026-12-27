@@ -1,0 +1,39 @@
+# Forge Hangar — Official Release Checksums (v0.14.12)
+# Published: 2026-12-27 (Public Open Paper Beta Launch: Monday, Dec 28, 2026)
+# Channel: Free Open Paper Beta (FORGE_BUILD_CHANNEL=paper-beta)
+# Download URL (Cloudflare R2):  https://releases.forgehangar.com/paper-beta/ForgeHangar-PaperBeta-Setup-0.14.12.exe
+# Download Mirror (GitHub):      https://github.com/ForgeHangar/verify/releases/download/v0.14.12/ForgeHangar-PaperBeta-Setup-0.14.12.exe
+# VirusTotal (FILE scan):        https://www.virustotal.com/gui/file/3b382b1775cfb9a7ac54365e9d2ce27873da2795aaf61cb4dd5e6b7f552b446f/detection
+
+File:        ForgeHangar-PaperBeta-Setup-0.14.12.exe
+SizeBytes:   131148372
+SHA256:      3B382B1775CFB9A7AC54365E9D2CE27873DA2795AAF61CB4DD5E6B7F552B446F
+MD5:         01ED597431E02159216BD89E330C076A
+SHA512:      777885B49C7BA5F50D3F04F167A575B590B1D42133FC23EB6355C0A50C95E374A241FE2BAD879B09AFD2A77B33F1F64B4C56F1C9B12BD2429910281DA8A9F8E7
+BuildExpiry: 2027-02-25 (Paper Mode stays free forever; local SQLite history is never deleted on expiry)
+VirusTotal:  https://www.virustotal.com/gui/file/3b382b1775cfb9a7ac54365e9d2ce27873da2795aaf61cb4dd5e6b7f552b446f/detection
+
+# PowerShell Verification Command:
+# Get-FileHash .\ForgeHangar-PaperBeta-Setup-0.14.12.exe -Algorithm SHA256
+
+# CMD Verification Command:
+# certutil -hashfile ForgeHangar-PaperBeta-Setup-0.14.12.exe SHA256
+
+# PE VersionInfo (Publisher Metadata):
+#   CompanyName:                            Forge Hangar
+#   ProductName:                            Forge Hangar
+#   FileVersion:                            0.14.12
+#
+# @electron/fuses read (ForgeHangar.exe inside paper-beta package — 5/5 hardened):
+#   RunAsNode:                              Disabled
+#   EnableNodeOptionsEnvironmentVariable:   Disabled
+#   EnableNodeCliInspectArguments:          Disabled
+#   OnlyLoadAppFromAsar:                    Enabled
+#   EnableEmbeddedAsarIntegrityValidation:  Enabled
+#
+# Packaged resources/ binary hygiene (see v0.14.12-binary-inspection.txt):
+#   .ps1 / .bat / .cmd / .vbs / .msi files: 0 (Zero-PowerShell native Boot-Gate updater)
+#   Source maps (.map):                     0 (29 stripped at build time)
+#   resources/app-update.yml feed URL:      https://releases.forgehangar.com/paper-beta/
+#   resources/app-update.yml cache dir:     forgehangar-updater
+#   On-disk SQLite DB filename:             forgehangar.db (zero legacy filenames)
