@@ -48,6 +48,6 @@ These non-negotiable guardrails govern every design decision, feature, UI text, 
 - Strictly separate **Live (`LIVE · REAL FUNDS`)** vs. **Paper (`PAPER · SIMULATED`)** balances, stats, and tax exports — never blend simulated dollars with real funds.
 
 ### 2.3 Paper-Beta Build-Channel Lock & Local Security Defaults
-- Public Paper-Beta builds (`FORGE_BUILD_CHANNEL=paper-beta`) hard-lock Live execution paths OFF at build time (`HTTP 403` fail-closed), enforce `5/5` `@electron/fuses` hardening, and require click-through Paper-Only EULA acceptance.
+- Public Paper-Beta builds (`FORGE_BUILD_CHANNEL=paper-beta`) enforce a build-time channel lock gating Live execution paths OFF fail-closed (`HTTP 403`; live modules remain gated inside the shared bundle until Stage 2 physical compile-time stripping), enforce `5/5` `@electron/fuses` hardening, and require click-through Paper-Only EULA acceptance.
 - Embedded server binds strictly to `127.0.0.1` with Origin/Host/`Sec-Fetch-Site` CSRF & DNS-rebinding guards, strict CSP headers, and `httpOnly` + `SameSite=Strict` cookies.
 - Every release must pass `typecheck`, `lint`, `next build`, full isolated `npm test` (100% passing — currently `671/671`), `npm audit --omit=dev` (`0` vulnerabilities), secrets scanning (`0` secrets), and independent adversarial QA review.

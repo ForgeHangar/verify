@@ -4,10 +4,17 @@ All releases pass `typecheck`, `lint`, `next build`, isolated `npm test`, `npm a
 
 ---
 
-## `v0.14.12` — 2026-12-27
-### Publisher Metadata Hygiene (Public Open Paper Beta Launch Build)
-- **Clean Publisher Metadata:** Updated Windows executable `CompanyName` / package `author` metadata cleanly to `Forge Hangar` with zero changes to strategy engines, accounting math, or UI behavior.
-- **Verification:** `671/671` isolated tests (`114` suites) · `18/18` built ledger engine hashes unchanged (`17` active + `1` staged = `180,000` verified runs, `0` discrepancies; `+ 3` queued specs) · `5/5` Electron fuses PASS · `0` `.ps1`/`.map` files · `app-update.yml` strictly `/paper-beta/` + `forgehangar-updater` · SHA-256 `3B382B1775CFB9A7AC54365E9D2CE27873DA2795AAF61CB4DD5E6B7F552B446F` (`131,148,372` bytes, mirrored across Cloudflare R2 and GitHub Release `v0.14.12`).
+## `v0.14.13` — 2026-12-27
+### Pre-Launch Unpack Hygiene, Ledger Copy Parity & Good Boy Box Snapshot Clarity (Public Open Paper Beta Launch Build)
+- **Clean Packaged Unpack Hygiene:** Stripped leftover root `electron-builder` `/alpha/` publish metadata from `resources/standalone/package.json`, stripped all `29` Next.js `.nft.json` trace manifests alongside `29` `.map` source maps, and removed legacy internal/Alpha strings from runtime responses and `app.asar`.
+- **In-App Copy & Ledger Parity:** Aligned in-app `desktop/release-notes.json` to exact `18/18` built (`17` active + `1` staged, plus `3` queued) ledger counts, clarified Good Boy Box hover tooltips and `Ctrl+K` subtitle as a non-disruptive 1-click live snapshot (`summary.csv`, `fills.csv`, and zero-key `blueprint.forgebot.json` saved as-is without stopping your bot), and updated Windows Network Transparency verification guidance to GlassWire or Wireshark.
+- **Verification:** `671/671` isolated tests (`114` suites) · `18/18` built ledger engine hashes unchanged (`17` active + `1` staged = `180,000` verified runs, `0` discrepancies; `+ 3` queued specs) · `5/5` Electron fuses PASS · `0` `.ps1`/`.map`/`.nft.json` files · `app-update.yml` strictly `/paper-beta/` + `forgehangar-updater` · VirusTotal `0/56` FILE scan · SHA-256 `F489C658F08F7B162CBE5DFB0D03158C64C97E2D93645EE1815DF9309B7B7B7A` (`130,946,848` bytes, staged for dual-host release across Cloudflare R2 and GitHub Release `v0.14.13`).
+
+---
+
+## `v0.14.12` — 2026-12-27 *(Pre-Launch Milestone)*
+### Publisher Metadata Hygiene
+- **Clean Publisher Metadata:** Updated Windows executable `CompanyName` / package `author` metadata cleanly to `Forge Hangar` with zero changes to strategy engines, accounting math, or UI behavior *(superseded before public launch by `v0.14.13`)*.
 
 ---
 

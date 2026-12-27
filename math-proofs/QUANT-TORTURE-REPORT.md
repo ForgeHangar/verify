@@ -1,9 +1,9 @@
-# Forge Hangar `v0.14.8`–`v0.14.12` — 6-Battery Publisher-Run Quant Torture Audit (`B1–B6`)
+# Forge Hangar `v0.14.8`–`v0.14.13` — 6-Battery Publisher-Run Quant Torture Audit (`B1–B6`)
 
-> **Baseline Suite Run:** `v0.14.8` (`d09cc25`; originally introduced & first passed on `v0.14.7` @ `b8df945`) · **Current `v0.14.12` Carry-Forward:** `0` core engine logic changes since `v0.14.8`; full `180,000`-run ledger freshly re-verified on `v0.14.11` and verified identical on `v0.14.12` (`0` discrepancies, `18/18` built engine hashes PASS + `3` queued specs) + `671/671` isolated tests PASS  
+> **Baseline Suite Run:** `v0.14.8` (`d09cc25`; originally introduced & first passed on `v0.14.7` @ `b8df945`) · **Current `v0.14.13` Carry-Forward:** `0` core engine logic changes since `v0.14.8`; full `180,000`-run ledger freshly re-verified on `v0.14.11` and verified identical on `v0.14.13` (`0` discrepancies, `18/18` built engine hashes PASS + `3` queued specs) + `671/671` isolated tests PASS  
 > **Engine Scope:** All **17 active spot engines** (16 single-pair presets + Multi-Asset `index-basket`)  
 > **Total Adversarial Runs Executed:** **2,981** deterministic runs (zero `Math.random()`, Mulberry32 PRNG, zero live network calls, real historical Kraken OHLC windows + adversarial chaos fixtures)  
-> **Automated Test Suite & Math Ledger:** `671 / 671` unit/integration tests PASS (`114` suites on `v0.14.12`; `657 / 657` across `107` suites at `v0.14.8` baseline) · `18 / 18` built engine ledger hashes intact (`+ 3` queued specs; `17` active + `1` staged = `18` built engines × `10,000` runs = **`180,000` baseline proof runs** with `0` discrepancies across `INV-01..INV-08`; note `INV-07` ran `421` truncation checks and `INV-08` ran `508` restart checks per bot as documented in `METHODOLOGY.md`)  
+> **Automated Test Suite & Math Ledger:** `671 / 671` unit/integration tests PASS (`114` suites on `v0.14.13`; `657 / 657` across `107` suites at `v0.14.8` baseline) · `18 / 18` built engine ledger hashes intact (`+ 3` queued specs; `17` active + `1` staged = `18` built engines × `10,000` runs = **`180,000` baseline proof runs** with `0` discrepancies across `INV-01..INV-08`; note `INV-07` ran `421` truncation checks and `INV-08` ran `508` restart checks per bot as documented in `METHODOLOGY.md`)  
 > **Disclosure:** All backtest, walk-forward, chaos, and Monte Carlo figures are **Simulated / Hypothetical engineering diagnostics** — **not financial advice** and **not a guarantee of live performance**.
 
 ---
@@ -24,7 +24,7 @@
 
 ## Why We Ran This Before Launch: 2 Real P1 Bugs Caught & Fixed in `v0.14.7`
 
-Running this torture battery on `v0.14.6` before Monday's Open Paper Beta caught **2 real P1 defects** that standard happy-path testing missed — both were fixed, re-verified across `50,000` grid simulator runs (`0` discrepancies), audited by independent QA (`0` open P0/P1/P2), and re-tested to **2,981 / 2,981 PASS**:
+Running this torture battery on `v0.14.6` before Monday's Open Paper Beta caught **2 real P1 defects** that standard happy-path testing missed — both were fixed, re-verified across `50,000` grid simulator runs (`0` discrepancies), audited by cross-model AI QA (`0` open P0/P1/P2), and re-tested to **2,981 / 2,981 PASS**:
 
 1. **Grid Percent Max-Loss Guard Hardening (`resolveGridMaxLossInvestmentUsd`):**
    - *Caught in B4 & B6 (`v0.14.6`):* Re-entry Grids and 100% crypto-funded grids had `investmentSizeUsd === 0`, causing percent-based Max-Loss liquidation to silently skip triggering during `-45%` crashes and `-18%` blackout gaps. Secondary QA also caught trailing-down double-counting and custom excess paper-wallet distortion.

@@ -1,12 +1,12 @@
-# Exchange API Scope & Permission Matrix (`v0.14.12`)
+# Exchange API Scope & Permission Matrix (`v0.14.13`)
 
-> **Release Verified:** `v0.14.12` (`2026-12-27`)
+> **Release Verified:** `v0.14.13` (`2026-12-27`)
 
 Forge Hangar is **100% non-custodial, local-first, spot-only software**. Exchange API keys are never sent to Forge Hangar servers, and withdrawal, deposit, transfer, or margin permissions are **never requested and explicitly blocked/warned against**.
 
 ---
 
-## 1. Current Public Build: Free Open Paper Beta (`v0.14.12`)
+## 1. Current Public Build: Free Open Paper Beta (`v0.14.13`)
 
 | Exchange | API Keys Required? | Endpoints Used | Permissions |
 | :--- | :---: | :--- | :--- |

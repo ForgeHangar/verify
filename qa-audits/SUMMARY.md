@@ -1,10 +1,10 @@
-# Pre-Release QA & Verification Summary (`v0.14.12`)
+# Pre-Release QA & Verification Summary (`v0.14.13`)
 
 Every Forge Hangar release clears an automated publisher-run engineering gate, deterministic math & security torture batteries, and independent read-only adversarial code reviews before packaging and publishing. *(Note: These are publisher-run automated & cross-model verification gates — an independent third-party human security firm audit is gated for Stage 3 before commercial Live GA.)*
 
 ---
 
-## Current Build Gate Results (`v0.14.12` — 2026-12-27)
+## Current Build Gate Results (`v0.14.13` — 2026-12-27)
 
 | Verification Gate | Result | Details |
 | :--- | :---: | :--- |
@@ -14,14 +14,14 @@ Every Forge Hangar release clears an automated publisher-run engineering gate, d
 | **Automated Test Suite (`npm test`)** | **PASS** | **`671 / 671` tests passing** across `114` isolated test suites |
 | **Production Dependency Audit (`npm audit --omit=dev`)** | **PASS** | **`0` vulnerabilities** |
 | **Secrets Scanning (`sonar analyze secrets`)** | **PASS** | **`0` leaked secrets or credentials** |
-| **Immutable Math Ledger Parity** | **PASS** | **`18 / 18` built engine 64-bit SHA-256 prefix hashes verified on `v0.14.12`** (`+ 3` queued specs; `17` active + `1` staged = `18` built engines × `10,000` runs = **`180,000` runs**, `0` discrepancies across `INV-01..INV-08`; zero engine changes from `v0.14.11`) |
+| **Immutable Math Ledger Parity** | **PASS** | **`18 / 18` built engine 64-bit SHA-256 prefix hashes verified on `v0.14.13`** (`+ 3` queued specs; `17` active + `1` staged = `18` built engines × `10,000` runs = **`180,000` runs**, `0` discrepancies across `INV-01..INV-08`; zero engine changes from `v0.14.11`) |
 | **Quant Torture v1 (`B1–B6`)** | **PASS** | **`2,981 / 2,981` runs PASS** (`0` crashes, `0` health issues, `0` invariant violations across all 17 active engines; zero core engine logic changes since `v0.14.8`) |
 | **Quant Torture v2 (`B7–B10`)** | **PASS** | **`100%` PASS** — look-ahead truncation (`0` diffs), `2,200` `fast-check` fuzz paths + `88/88` poison-quote probes, textbook indicator/FIFO/avg-cost differential oracles (`<= 2.84e-14`), and `40,002`-fill `10^18` `BigInt` shadow ledger (`<= $3.26e-9` drift) |
-| **Security Torture Suite (`S1–S7`)** | **PASS** | **`764 / 764` probes PASS** on `v0.14.8` baseline + `v0.14.11`/`v0.14.12` IPC/auth/fail-closed header verification + Doyensec Electronegativity (`0` Critical/High/Certain) |
-| **Electron Binary Fuses (`@electron/fuses read`)** | **PASS** | **`5 / 5` hardened fuses locked** on packaged `ForgeHangar.exe` (`0` `.ps1`/`.bat`/`.cmd`/`.map` in `resources/`, `app-update.yml` strictly `/paper-beta/` + `forgehangar-updater`) |
+| **Security Torture Suite (`S1–S7`)** | **PASS** | **`764 / 764` probes PASS** on `v0.14.8` baseline + `v0.14.11`–`v0.14.13` IPC/auth/fail-closed header & unpack-hygiene verification + Doyensec Electronegativity (`0` Critical/High/Certain) |
+| **Electron Binary Fuses (`@electron/fuses read`)** | **PASS** | **`5 / 5` hardened fuses locked** on packaged `ForgeHangar.exe` (`0` `.ps1`/`.bat`/`.cmd`/`.map`/`.nft.json` in `resources/`, `app-update.yml` strictly `/paper-beta/` + `forgehangar-updater`, `0` `/alpha/` in `standalone/package.json`) |
 | **Real-Binary Isolated Boot Verification** | **PASS** | Packaged `paper-beta` binary refuses `--inspect` & `--remote-debugging-port` (`exit code 1`), boots cleanly on `127.0.0.1`, blocks `POST /api/live` (`HTTP 403`), writes `0` telemetry bytes, and creates clean `forgehangar.db` + `forgehangar.env.example` |
-| **Pre-Release Adversarial QA Streak** | **20 / 20 GO** | 20 consecutive pre-release audits cleared with **`0` open `P0`, `P1`** findings on `v0.14.12` |
-| **Public VirusTotal FILE Scan (`v0.14.12` Paper-Beta)** | **VERIFIED** | Live VirusTotal FILE scan on unsigned NSIS package; exact SHA-256 & MD5 match across R2 & GitHub Release `v0.14.12` |
+| **Pre-Release Adversarial QA Streak** | **21 / 21 GO** | 21 consecutive pre-release audits cleared with **`0` open `P0`, `P1`** findings on `v0.14.13` |
+| **Public VirusTotal FILE Scan (`v0.14.13` Paper-Beta)** | **VERIFIED (`0/56`)** | Live VirusTotal FILE scan (`0/56` clean) on unsigned NSIS package; exact SHA-256 & MD5 staged for R2 & GitHub Release `v0.14.13` |
 
 ---
 

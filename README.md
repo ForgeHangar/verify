@@ -3,7 +3,7 @@
 > **Official Site:** https://forgehangar.com  
 > **Official Discord:** https://discord.gg/w8cEdAYcxF  
 > **Security / Support:** `support@forgehangar.com`  
-> **Current Public Build:** `v0.14.12` — Free Open Paper Beta (Windows x64, 100% Keyless Paper-Only · Launching Dec 28, 2026)
+> **Current Public Build:** `v0.14.13` — Free Open Paper Beta (Windows x64, 100% Keyless Paper-Only · Launching Dec 28, 2026)
 
 **"They lost your trust. So we made it so you only need to trust you."**
 
@@ -13,20 +13,20 @@ Forge Hangar is a commercial buy-once desktop product (zero subscription rent), 
 
 ## 1. Don't Trust Us — Verify the Binary & Your Own Trade Math
 
-`v0.14.12` is an **unsigned Pre-LLC Free Open Paper Beta** (EV Code Signing, LLC registration, SBOM, signed manifests, and an independent third-party human binary audit are gated for Stage 3 before accepting `$1`). Because it is unsigned, Windows SmartScreen will display *"Unknown publisher"*.
+`v0.14.13` is an **unsigned Pre-LLC Free Open Paper Beta** (EV Code Signing, LLC registration, SBOM, signed manifests, and an independent third-party human binary audit are gated for Stage 3 before accepting `$1`). Because it is unsigned, Windows SmartScreen will display *"Unknown publisher"*.
 
 We **actively recommend** paranoid operational security before running any new binary:
 
-1. **Verify the SHA-256 Checksum in PowerShell (Compare Against Both Cloudflare R2 and GitHub Release `v0.14.12`):**
+1. **Verify the SHA-256 Checksum in PowerShell (Compare Against Both Cloudflare R2 and GitHub Release `v0.14.13`):**
    ```powershell
-   Get-FileHash .\ForgeHangar-PaperBeta-Setup-0.14.12.exe -Algorithm SHA256
+   Get-FileHash .\ForgeHangar-PaperBeta-Setup-0.14.13.exe -Algorithm SHA256
    ```
-   Expected SHA-256 (`v0.14.12` Paper-Beta, `131,148,372` bytes):
+   Expected SHA-256 (`v0.14.13` Paper-Beta, `130,946,848` bytes):
    ```text
-   3B382B1775CFB9A7AC54365E9D2CE27873DA2795AAF61CB4DD5E6B7F552B446F
+   F489C658F08F7B162CBE5DFB0D03158C64C97E2D93645EE1815DF9309B7B7B7A
    ```
-2. **Inspect the Live Public VirusTotal FILE Scan:**  
-   https://www.virustotal.com/gui/file/3b382b1775cfb9a7ac54365e9d2ce27873da2795aaf61cb4dd5e6b7f552b446f/detection  
+2. **Inspect the Live Public VirusTotal FILE Scan (`0/56` clean):**  
+   https://www.virustotal.com/gui/file/f489c658f08f7b162cbe5dfb0d03158c64c97e2d93645ee1815df9309b7b7b7a/detection  
    *(Note: AV scans inspect the unsigned NSIS package, not full runtime traffic — always verify runtime network behavior externally in Windows Sandbox + Wireshark.)*
 3. **Test Inside Windows Sandbox or an Isolated VM First:**  
    Paper Beta requires **zero login, zero email, and zero exchange API keys** — `desktop/build-info.json` inside the ASAR-integrity-verified `app.asar` unconditionally pins `FORGE_BUILD_CHANNEL=paper-beta`, gating live routes fail-closed (`HTTP 403`; live code remains gated inside the shared bundle rather than deleted from source). Although the Exchanges tab retains an optional read-only portfolio-view box (with trading keys disabled), **we explicitly advise NOT entering any API keys — even read-only — into an unsigned pre-LLC beta.**
@@ -45,7 +45,7 @@ We **actively recommend** paranoid operational security before running any new b
 
 ---
 
-## 2. What Is Published in This Repo (`v0.14.12`)
+## 2. What Is Published in This Repo (`v0.14.13`)
 
 | File | What You Can Audit |
 | :--- | :--- |
@@ -53,15 +53,15 @@ We **actively recommend** paranoid operational security before running any new b
 | [`SECURITY.md`](./SECURITY.md) | Threat model, `5/5` `@electron/fuses` lock, Zero-PowerShell Boot-Gate Updater (`FORGE_UPDATE_CHANNEL_URL` host-pinned to `releases.forgehangar.com`), binary pinning, `127.0.0.1` loopback CSRF/DNS-rebinding guards, DPAPI vault design, vulnerability disclosure |
 | [`API-SCOPES.md`](./API-SCOPES.md) | Exact Exchange API Scope & Permission Matrix (Paper Beta = **0 keys**; Future v1.0 Live Mode = minimal Spot-Trade-Only scopes, Withdraw/Margin forbidden, including Binance.US toggle explanation) |
 | [`CONSTITUTION.md`](./CONSTITUTION.md) | Non-negotiable legal, non-custodial, anti-hype marketing, and engineering rules enforced on every release |
-| [`math-proofs/bot-verification-ledger.json`](./math-proofs/bot-verification-ledger.json) | Publisher-run 64-bit SHA-256 engine prefix hash ledger across 21 strategies (`18` built engines × `10,000` runs = **`180,000` runs**, `0` discrepancies, verified identical on `v0.14.12`; `17` active + `1` staged) |
+| [`math-proofs/bot-verification-ledger.json`](./math-proofs/bot-verification-ledger.json) | Publisher-run 64-bit SHA-256 engine prefix hash ledger across 21 strategies (`18` built engines × `10,000` runs = **`180,000` runs**, `0` discrepancies, verified identical on `v0.14.13`; `17` active + `1` staged) |
 | [`math-proofs/METHODOLOGY.md`](./math-proofs/METHODOLOGY.md) | Exact formulas for `INV-01` through `INV-08`, canonical exchange fee schedules, Conservative `0.05%` touch-through fill realism, and Excel/Node audit instructions |
 | [`math-proofs/QUANT-TORTURE-REPORT.md`](./math-proofs/QUANT-TORTURE-REPORT.md) | **Publisher-Run Quant Torture v1 (`B1–B6`):** **`2,981 / 2,981` PASS** (`0` defects across Parameter Jitter, Walk-Forward OOS, Fee Death Points, 1,700-path Monte Carlo, Paper-Twin Drift & 8 Exchange Chaos fixtures — plus [`quant-torture-summary.csv`](./math-proofs/quant-torture-summary.csv)) |
 | [`math-proofs/QUANT-TORTURE-V2-REPORT.md`](./math-proofs/QUANT-TORTURE-V2-REPORT.md) | **Publisher-Run Quant Torture v2 (`B7–B10`):** Look-ahead truncation invariance (`100%`), `2,200` `fast-check` fuzz paths + `88/88` poison-quote probes, textbook indicator/FIFO/avg-cost differential oracles, and `40,002`-fill `10^18` `BigInt` shadow ledger (`<= $3.26e-9` drift) |
 | [`math-proofs/sample-audit-csvs/`](./math-proofs/sample-audit-csvs/) | `v0.14.10+` engine-generated sample Audit CSVs across Bull Rally `+65%`, **Flash Crash `-45%` (real losing drawdowns shown honestly)**, Sideways Chop `±12%` (showing real `Dynamic RSI DCA` vs. `Scheduled DCA` divergence), and a complete `49/49` fill-by-fill Grid Layer reconciliation log (`$0.0000000000` drift) |
 | [`qa-audits/SECURITY-TORTURE-REPORT.md`](./qa-audits/SECURITY-TORTURE-REPORT.md) | **Publisher-Run 7-Battery Adversarial Security Torture Suite (`S1–S7`):** **`764 / 764` PASS** + Doyensec Electronegativity Electron SAST (`0` Critical / `0` High / `0` Certain) |
 | [`qa-audits/SUMMARY.md`](./qa-audits/SUMMARY.md) | Summary of **20 consecutive publisher-run pre-release QA audits** (`671/671` isolated tests, `0` prod vulnerabilities, `0` leaked secrets, and real pre-launch bugs caught & converted into permanent CI tests) |
-| [`releases/v0.14.12-checksums.txt`](./releases/v0.14.12-checksums.txt) & [`v0.14.12-binary-inspection.txt`](./releases/v0.14.12-binary-inspection.txt) | Official `v0.14.12` SHA-256, MD5, SHA-512 checksums, exact file size, verbatim `resources/app-update.yml`, `@electron/fuses read` (`5/5`), clean `forgehangar.db` boot output, and GitHub Release binary mirror |
-| [`releases/CHANGELOG.md`](./releases/CHANGELOG.md) | Versioned public release history (`v0.13.6` → `v0.14.12`) |
+| [`releases/v0.14.13-checksums.txt`](./releases/v0.14.13-checksums.txt) & [`v0.14.13-binary-inspection.txt`](./releases/v0.14.13-binary-inspection.txt) | Official `v0.14.13` SHA-256, MD5, SHA-512 checksums, exact file size, verbatim `resources/app-update.yml`, `@electron/fuses read` (`5/5`), clean `forgehangar.db` boot output, and GitHub Release binary mirror |
+| [`releases/CHANGELOG.md`](./releases/CHANGELOG.md) | Versioned public release history (`v0.13.6` → `v0.14.13`) |
 
 ---
 
