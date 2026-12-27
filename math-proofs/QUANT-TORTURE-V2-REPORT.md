@@ -1,6 +1,6 @@
-# Forge Hangar `v0.14.8`–`v0.14.13` — Publisher-Run Quant Torture v2 Report (`B7–B10` + `B1–B6` Regression)
+# Forge Hangar `v0.14.8`–`v0.14.14` — Publisher-Run Quant Torture v2 Report (`B7–B10` + `B1–B6` Regression)
 
-> **Baseline Suite Run:** `v0.14.8` (`d09cc25`) · **Current `v0.14.13` Carry-Forward:** `0` core engine math changes; full `180,000`-run simulator ledger freshly re-executed on `v0.14.11` and verified identical on `v0.14.13` (`0` discrepancies, `18/18` built engine hashes PASS + `3` queued specs)  
+> **Baseline Suite Run:** `v0.14.8` (`d09cc25`) · **Current `v0.14.14` Carry-Forward:** `0` core engine math changes; full `180,000`-run simulator ledger freshly re-executed on `v0.14.11` and verified identical on `v0.14.14` (`0` discrepancies, `18/18` built engine hashes PASS + `3` queued specs)  
 > **Scope:** All **17 active spot engines** + staged `vwap-slicer` (`18` built engines total)  
 > **10k Ledger Verification:** **`18 / 18` built engine hashes matched** (`+ 3` queued specs; `18` built engines × `10,000` runs = **`180,000` runs**, **`0` math discrepancies**, **`0` hash mismatches**)  
 > **Disclosure:** All simulation, fuzzing, oracle, and shadow-ledger results are **Simulated / Hypothetical engineering tests** — **not financial advice** and **not a guarantee of live trading returns**.

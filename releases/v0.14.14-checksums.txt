@@ -1,28 +1,28 @@
-# Forge Hangar — Official Release Checksums (v0.14.13)
+# Forge Hangar — Official Release Checksums (v0.14.14)
 # Published: 2026-12-27 (Public Open Paper Beta Launch: Monday, Dec 28, 2026)
 # Channel: Free Open Paper Beta (FORGE_BUILD_CHANNEL=paper-beta)
-# Download URL (Cloudflare R2):  https://releases.forgehangar.com/paper-beta/ForgeHangar-PaperBeta-Setup-0.14.13.exe
-# Download Mirror (GitHub):      https://github.com/ForgeHangar/verify/releases/download/v0.14.13/ForgeHangar-PaperBeta-Setup-0.14.13.exe
-# VirusTotal (FILE scan · 0/56): https://www.virustotal.com/gui/file/f489c658f08f7b162cbe5dfb0d03158c64c97e2d93645ee1815df9309b7b7b7a/detection
+# Download URL (Cloudflare R2):  https://releases.forgehangar.com/paper-beta/ForgeHangar-PaperBeta-Setup-0.14.14.exe
+# Download Mirror (GitHub):      https://github.com/ForgeHangar/verify/releases/download/v0.14.14/ForgeHangar-PaperBeta-Setup-0.14.14.exe
+# VirusTotal (Live FILE scan · 0 Detections): https://www.virustotal.com/gui/file/3128aa8e8d1c9d4e921ca93d31c210fb5530c141a21a2166abe614fab7d98bb8/detection
 
-File:        ForgeHangar-PaperBeta-Setup-0.14.13.exe
-SizeBytes:   130946848
-SHA256:      F489C658F08F7B162CBE5DFB0D03158C64C97E2D93645EE1815DF9309B7B7B7A
-MD5:         9E06D99AADA2FF336F3A17D0B713C2BC
-SHA512:      A4ACBDE06CEA05B1310DE0E499564B1486A1EA3863427BACFAA70FC32535F6B851E839EEC50009D3EA8C094631865BE7EF99573B4EA5EA8831B0E5ED594839BB
+File:        ForgeHangar-PaperBeta-Setup-0.14.14.exe
+SizeBytes:   130946784
+SHA256:      3128AA8E8D1C9D4E921CA93D31C210FB5530C141A21A2166ABE614FAB7D98BB8
+MD5:         F7C37D12429C567A63907B8AFF075210
+SHA512:      6268DE5A6F8515EC583B1714754EE5C77AA723D5C390B22856D3F3D1682831232910B9F3042AC9F89FB1332A1A6E15D4CB283CAAF11E8E112732D5B5967B22D0
 BuildExpiry: 2027-02-25 (Paper Mode stays free forever; local SQLite history is never deleted on expiry)
-VirusTotal:  https://www.virustotal.com/gui/file/f489c658f08f7b162cbe5dfb0d03158c64c97e2d93645ee1815df9309b7b7b7a/detection
+VirusTotal:  https://www.virustotal.com/gui/file/3128aa8e8d1c9d4e921ca93d31c210fb5530c141a21a2166abe614fab7d98bb8/detection
 
 # PowerShell Verification Command:
-# Get-FileHash .\ForgeHangar-PaperBeta-Setup-0.14.13.exe -Algorithm SHA256
+# Get-FileHash .\ForgeHangar-PaperBeta-Setup-0.14.14.exe -Algorithm SHA256
 
 # CMD Verification Command:
-# certutil -hashfile ForgeHangar-PaperBeta-Setup-0.14.13.exe SHA256
+# certutil -hashfile ForgeHangar-PaperBeta-Setup-0.14.14.exe SHA256
 
 # PE VersionInfo (Publisher Metadata):
 #   CompanyName:                            Forge Hangar
 #   ProductName:                            Forge Hangar
-#   FileVersion:                            0.14.13
+#   FileVersion:                            0.14.14
 #
 # @electron/fuses read (ForgeHangar.exe inside paper-beta package — 5/5 hardened):
 #   RunAsNode:                              Disabled
@@ -31,10 +31,11 @@ VirusTotal:  https://www.virustotal.com/gui/file/f489c658f08f7b162cbe5dfb0d03158
 #   OnlyLoadAppFromAsar:                    Enabled
 #   EnableEmbeddedAsarIntegrityValidation:  Enabled
 #
-# Packaged resources/ binary hygiene (see v0.14.13-binary-inspection.txt):
+# Packaged resources/ binary hygiene (see v0.14.14-binary-inspection.txt):
 #   .ps1 / .bat / .cmd / .vbs / .msi files: 0 (Zero-PowerShell native Boot-Gate updater)
 #   Source maps (.map):                     0 (29 stripped at build time)
 #   Next.js trace files (.nft.json):        0 (29 stripped at build time)
+#   Build-machine paths in standalone/:     0 (rewritten dynamically to __dirname)
 #   resources/app-update.yml feed URL:      https://releases.forgehangar.com/paper-beta/
 #   resources/standalone/package.json:      0 /alpha/ publish references (stripped at build time)
 #   resources/app-update.yml cache dir:     forgehangar-updater

@@ -1,22 +1,22 @@
-# Forge Hangar — Independently Checkable Binary Inspection Pack (v0.14.13 Paper Beta)
-# Generated: 2026-12-27 | Release Tag: v0.14.13
-# Installer: ForgeHangar-PaperBeta-Setup-0.14.13.exe (130,946,848 bytes)
-# SHA-256:   F489C658F08F7B162CBE5DFB0D03158C64C97E2D93645EE1815DF9309B7B7B7A
+# Forge Hangar — Independently Checkable Binary Inspection Pack (v0.14.14 Paper Beta)
+# Generated: 2026-12-27 | Release Tag: v0.14.14
+# Installer: ForgeHangar-PaperBeta-Setup-0.14.14.exe (130,946,784 bytes)
+# SHA-256:   3128AA8E8D1C9D4E921CA93D31C210FB5530C141A21A2166ABE614FAB7D98BB8
 #
 # HOW TO REPRODUCE WITHOUT RUNNING THE EXECUTABLE:
 #   1. Verify SHA-256 against BOTH Cloudflare R2 (releases.forgehangar.com/paper-beta/)
-#      and the attached GitHub Release v0.14.13 asset.
-#   2. Extract the NSIS installer read-only using 7-Zip (`7z x ForgeHangar-PaperBeta-Setup-0.14.13.exe`)
+#      and the attached GitHub Release v0.14.14 asset.
+#   2. Extract the NSIS installer read-only using 7-Zip (`7z x ForgeHangar-PaperBeta-Setup-0.14.14.exe`)
 #      and extract `$PLUGINSDIR/app-64.7z` read-only.
-#   3. Inspect `resources/app-update.yml`, `resources/standalone/package.json`, verify
-#      `@electron/fuses read --app ForgeHangar.exe`, and scan `resources/` for any
-#      `.ps1`, `.bat`, `.cmd`, `.vbs`, `.msi`, `.map`, or `.nft.json` files.
+#   3. Inspect `resources/app-update.yml`, `resources/standalone/package.json`, `resources/standalone/server.js`,
+#      verify `@electron/fuses read --app ForgeHangar.exe`, and scan `resources/` for any
+#      `.ps1`, `.bat`, `.cmd`, `.vbs`, `.msi`, `.map`, or `.nft.json` files or build-machine paths.
 #   4. VirusTotal Caveat: AV scans inspect the unsigned NSIS wrapper package, NOT full runtime
 #      Electron network traffic. Always test inside Windows Sandbox or a disposable VM and
 #      verify outbound connections externally with Wireshark, GlassWire, or Process Monitor.
 
 ================================================================================
-1. VERBATIM resources/app-update.yml (Extracted From Paper Beta v0.14.13)
+1. VERBATIM resources/app-update.yml (Extracted From Paper Beta v0.14.14)
 ================================================================================
 provider: generic
 url: https://releases.forgehangar.com/paper-beta/
@@ -38,7 +38,7 @@ EnableEmbeddedAsarIntegrityValidation:  Enabled
 ================================================================================
 CompanyName:                    Forge Hangar
 ProductName:                    Forge Hangar
-FileVersion:                    0.14.13
+FileVersion:                    0.14.14
 .ps1 files (PowerShell):        0
 .bat files:                     0
 .cmd files:                     0
@@ -46,6 +46,7 @@ FileVersion:                    0.14.13
 .msi files:                     0
 .map files (source maps):       0 (29 stripped at build time)
 .nft.json files (Next traces):  0 (29 stripped at build time)
+Build-machine paths:            0 (server.js & required-server-files.json scrubbed)
 app.asar / standalone OPSEC:    0 banned internal/personal strings
 
 ================================================================================
@@ -58,6 +59,7 @@ Debug Flag Refusal:
 Loopback & Paper-Beta Lock (Isolated Temp --user-data-dir):
   GET  http://127.0.0.1:<port>/                -> HTTP 200
   POST http://127.0.0.1:<port>/api/live        -> HTTP 403 (fail-closed)
+  GET  http://127.0.0.1:<port>/api/bots        -> HTTP 200
   Telemetry bytes uploaded (OFF by default):      0 bytes
 
 Clean On-Disk User-Data Files Created (Zero Legacy Filenames):

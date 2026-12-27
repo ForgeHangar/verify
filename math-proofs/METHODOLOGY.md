@@ -23,7 +23,7 @@ Every strategy in [`bot-verification-ledger.json`](./bot-verification-ledger.jso
 
 Strategies that have not yet cleared all 10,000 runs — the 3 queued ledger specs (`volatility-target-allocator`, `support-zone-ladder`, and `keltner-pullback-rider`) — remain `unbuilt-queued` / *Not Built Yet* in the ledger and cannot be deployed. (`vwap-slicer` has cleared its 10,000-run ledger proof and is staged as the 18th verified engine pending UI rollout.)
 
-> **Schema Metadata Note:** In `bot-verification-ledger.json`, `simulatorVersion: "0.11.0"` and per-bot `targetRelease` identify the deterministic harness schema and original catalog milestone when each spec was registered, while `engineVersionHash` and verification timestamps reflect the `v0.14.11` 180,000-run proof carried forward unchanged into `v0.14.13` (publisher-metadata and unpack-hygiene rebuilds with zero engine code changes).
+> **Schema Metadata Note:** In `bot-verification-ledger.json`, `simulatorVersion: "0.11.0"` and per-bot `targetRelease` identify the deterministic harness schema and original catalog milestone when each spec was registered, while `engineVersionHash` and verification timestamps reflect the `v0.14.11` 180,000-run proof carried forward unchanged into `v0.14.14` (publisher-metadata and unpack-hygiene rebuilds with zero engine code changes).
 
 ---
 
